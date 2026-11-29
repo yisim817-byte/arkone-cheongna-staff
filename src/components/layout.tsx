@@ -6,6 +6,7 @@ import { SEO_FAQS, SEO_ORIGIN, SEO_PAGES } from "@/data/seo";
 import { IMAGE_SIZES } from "@/data/image-sizes";
 import { PREREG_ONLINE } from "@/data/prereg-mode";
 
+import { LANDING_V1_HOME } from "@/components/landing-v1";
 // 헤더·푸터·상세 페이지 머리·「한눈에 보기」는 chrome.tsx 로 옮겼다. 기존 import 경로는 그대로 쓸 수 있다.
 export { Footer, PageFaq, QuickAnswer, SubHero } from "@/components/chrome";
 
@@ -119,7 +120,7 @@ export function pageHead(title: string, path?: string) {
       seo && url && path
         ? [
             { type: "application/ld+json", children: JSON.stringify(pageJsonLd(full, seo.answer, url, path, seo.crumb)) },
-            ...(SEO_FAQS[path]?.length
+            ...(SEO_FAQS[path]?.length && !(path === "/" && LANDING_V1_HOME)
               ? [{ type: "application/ld+json", children: JSON.stringify(faqJsonLd(SEO_FAQS[path])) }]
               : []),
           ]

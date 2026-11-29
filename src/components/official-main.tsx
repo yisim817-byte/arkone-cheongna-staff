@@ -5,6 +5,7 @@ import { PROJECT_PHONE_TEL, img } from "@/data/content";
 import { PLAN_NOTE, priceRange } from "@/components/notice-sections";
 import { ROLE } from "@/data/role";
 
+import { LANDING_V1_HOME } from "@/components/landing-v1";
 /**
  * 사업주체 공식 홈페이지 메인을 그대로 옮긴 홈 본문 (저장소마다 같은 파일).
  *
@@ -62,7 +63,8 @@ const SECTIONS = ["hero", "plans", "overview", "location", "history", "premium",
 type SectionId = (typeof SECTIONS)[number];
 
 /** PC 장면 16개(+ 검색용 묶음). 구간 안의 단계는 공식 main.v4.css 의 data-flow-step 값과 같다. */
-const SCENES: { sec: SectionId; step: string }[] = [
+// 작업지시서 33: 기존 장면은 SCENES_FULL 로 보관. 랜딩 v1 에서는 히어로 2장면 + 랜딩 1구간.
+const SCENES_FULL: { sec: SectionId; step: string }[] = [
   { sec: "hero", step: "hero-final" },
   { sec: "hero", step: "hero-definition" },
   { sec: "plans", step: "plans-01" },
@@ -81,9 +83,12 @@ const SCENES: { sec: SectionId; step: string }[] = [
   { sec: "contact", step: "contact-01" },
   { sec: "site-info", step: "info-01" },
 ];
+const SCENES: { sec: SectionId; step: string }[] = LANDING_V1_HOME
+  ? [{ sec: "hero", step: "hero-final" }, { sec: "hero", step: "hero-definition" }, { sec: "site-info", step: "info-01" }]
+  : SCENES_FULL;
 export const SCENE_COUNT = SCENES.length;
 
-const NAV_ITEMS: { sec: SectionId; label: string }[] = [
+const NAV_ITEMS_FULL: { sec: SectionId; label: string }[] = [
   { sec: "hero", label: "HERO" },
   { sec: "overview", label: "OVERVIEW" },
   { sec: "location", label: "LOCATION" },
@@ -92,6 +97,8 @@ const NAV_ITEMS: { sec: SectionId; label: string }[] = [
   { sec: "brand", label: "BRAND" },
   { sec: "contact", label: "CONTACT" },
 ];
+
+const NAV_ITEMS: { sec: SectionId; label: string }[] = LANDING_V1_HOME ? [] : NAV_ITEMS_FULL;
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const PC = "(min-width: 1025px)";
@@ -500,7 +507,7 @@ export function OfficialMain({ children }: { children?: React.ReactNode }) {
               </span>
             </div>
             <div className="om-hero__ui">
-              <a className="om-hero__scroll" href="#overview" aria-label="다음 콘텐츠로 이동" onClick={(e) => { if (stage) { e.preventDefault(); goTo("overview"); } }}>
+              <a className="om-hero__scroll" href={LANDING_V1_HOME ? "#lv1-now" : "#overview"} aria-label="다음 콘텐츠로 이동" onClick={(e) => { if (stage) { e.preventDefault(); goTo(LANDING_V1_HOME ? "site-info" : "overview"); } }}>
                 <span className="om-hero__scroll_line" aria-hidden="true" />
                 <span className="om-hero__scroll_label" lang="en">
                   SCROLL
@@ -562,6 +569,8 @@ export function OfficialMain({ children }: { children?: React.ReactNode }) {
 
       {/* ── 3·4 사업개요 ───────────────────────────────────────────── */}
       {/* PM 지시(2026-10-22): 히어로 바로 아래 「평면도 · 공급금액」 배너 → /plans (배너 전체가 링크). 금액은 팩트 파일에서. */}
+      {/* 작업지시서 33: 랜딩 v1 에서는 아래 공식 메인 구간(plans~contact)을 그리지 않는다(코드는 보관) */}
+      {LANDING_V1_HOME ? null : (<>
       <section id="plans" className="om-plans" aria-label="평면도 · 공급금액">
         <Link to="/plans" className="om-plans__card">
           <div className="om-plans__text">
@@ -1014,6 +1023,8 @@ export function OfficialMain({ children }: { children?: React.ReactNode }) {
           </div>
         </div>
       </section>
+
+      </>)}
 
       {/* ── 검색용 요소 묶음(사이트별): 한눈에 보기, 역할 띠, 사이트별 안내 ─ */}
       <section id="site-info" className="om-info" aria-label="이 사이트의 안내">

@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Shell, pageHead } from "@/components/layout";
 import { RoleHome } from "@/components/role";
 
+import { withLandingCss } from "@/components/landing-v1";
 export const Route = createFileRoute("/")({
-  head: () => pageHead("청라 아크원 푸르지오", "/"),
+  head: () => withLandingCss(pageHead("청라 아크원 푸르지오", "/")),
   component: Home,
 });
 

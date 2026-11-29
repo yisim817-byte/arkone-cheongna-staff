@@ -5,6 +5,7 @@ import { DEPOSIT, OVERVIEW_ROWS, PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from
 import { ROLE } from "@/data/role";
 import type { Chip, RoleFigure, RoleMain as RoleMainData, SourceItem } from "@/data/role-types";
 
+import { LandingV1, LANDING_V1_HOME } from "@/components/landing-v1";
 /**
  * 홈 화면의 구성요소 (저장소마다 같은 파일).
  * 사이트마다 다른 값은 src/data/role.ts 에서만 온다. 표와 목록의 값은 src/data/content.ts 를 그대로 쓴다.
@@ -512,12 +513,15 @@ function RoleStory() {
 export function RoleHome() {
   return (
     <OfficialMain>
+      {/* 작업지시서 33: 랜딩 v1. 기존 본문은 LANDING_V1_HOME 이 false 일 때만 */}
+      {LANDING_V1_HOME ? <LandingV1 /> : (<>
       <div className={TONE_CLASS[ROLE.tone]}>
         <InfoHead />
         <RoleStrip />
       </div>
       <RoleMain />
       <RoleStory />
+      </>)}
     </OfficialMain>
   );
 }
