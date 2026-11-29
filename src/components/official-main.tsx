@@ -565,7 +565,8 @@ export function OfficialMain({ children }: { children?: React.ReactNode }) {
       </section>
 
       {/* 2026-11-10 PM 지시: 히어로 바로 아래 공식 오피스텔·상업시설 안내 화면 2장 */}
-      <OtFeature />
+      {/* 작업지시서 35: 랜딩 v1 에서는 그리지 않는다(LANDING_V1_HOME=false 면 다시 보임) */}
+      {LANDING_V1_HOME ? null : <OtFeature />}
 
       {/* ── 3·4 사업개요 ───────────────────────────────────────────── */}
       {/* PM 지시(2026-10-22): 히어로 바로 아래 「평면도 · 공급금액」 배너 → /plans (배너 전체가 링크). 금액은 팩트 파일에서. */}

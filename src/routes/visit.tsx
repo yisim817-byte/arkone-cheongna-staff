@@ -36,7 +36,7 @@ function PhoneVisit() {
           <a className="ak-btn ak-btn--primary visit-phone__cta" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
         </p>
         <p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
-        <p>인천광역시 서해구 청라동 87-1</p>
+        <p>견본주택 위치는 오시는길 약도를 참고해 주세요</p>
       </main>
     </Shell>
   );
@@ -110,7 +110,7 @@ function VisitForm() {
       <main className="ak-wrap ak-page">
         <div className="vr max-w-lg">
           <p className="vr__desc">방문 희망 날짜를 남겨 주시면, 담당자가 확인 후 방문 시간을 전화로 안내해 드립니다.</p>
-          <p className="vr__loc">견본주택 위치 · 인천광역시 서해구 청라동 87-1 · 별도 공지 시까지 운영</p>
+          <p className="vr__loc">견본주택 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영</p>
           {done ? (
             <div className="vr__done" role="status">
               <h2 className="vr__title">{done.duplicate ? "이미 접수된 방문예약입니다" : "접수 완료"}</h2>
