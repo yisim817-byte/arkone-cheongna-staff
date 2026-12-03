@@ -179,3 +179,6 @@
   - 카드 전체 클릭 영역 aria-label: '클릭하여 오피스텔 보기: 타입별 공급금액·평면'.
 - 확인: 1~3번 build·typecheck 통과. 운영 사이트에 새 스크립트를 주입해 360·390·768·1024·1440 폭 확인(가로 넘침 0, 제목 잘림 0, × 겹침 없음).
   1~3번 빌드 미리보기에서 PC 1440·모바일 390 배너 버튼 클릭 → /officetel, 상세 카드 8개, 콘솔 오류 0.
+- 운영 배포 4차(2026-12-03, `claude/ecstatic-tesla-n0rc8w`, 1~3번만, 상가 미포함): 1번 dpl_GC8oCpNrv7iZ8zJzfNi8yhAhAbru(a5f7c9b) · 2번 dpl_AfUFBSmsgZMDM891FjoUEsv82vcm(bbe025c) · 3번 dpl_tB7beKYgdGgmnEd6M5aPk1hfPUk8(931a9a0), 모두 READY.
+  - 되돌리기 대상(3차): 1번 dpl_H2MSS1zudqUVGmTbk27N7cZtUgMi · 2번 dpl_2nrrGsL5f3nn9EG7TWJzJND4gaz5 · 3번 dpl_Ga2jVteA6WWsHZVuD8pe6t83xaeS.
+  - 운영 도메인 확인: 1·2·3번 PC 1440·모바일 390 배너 버튼 클릭 → /officetel, 상세 카드 8개, 가로 넘침 0, 콘솔 오류 0. `/commercial` 은 404(상가 미공개 유지).
