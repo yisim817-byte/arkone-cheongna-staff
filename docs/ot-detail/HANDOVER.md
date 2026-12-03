@@ -227,3 +227,15 @@
   - PM 은 대행사 배포자료(드라이브 `대행사배포자료.zip`, 138MB)를 근거로 공개를 지시했다. 이 자료는 드라이브 연결 도구 10MB 한도로 아직 받지 못해 가격표 날짜·금액 대조는 받은 뒤 한다.
   - 다시 억원대만 보이려면 `docs/cm-detail/make_range.py` 로 변환한 파일을 넣는다(§13).
 - §15 의 옛 브랜치 정확 금액 노출 건은 이번 공개로 긴급성이 사라졌다(삭제는 PM 선택).
+- 운영 배포 6차(2026-12-03, `claude/ecstatic-tesla-n0rc8w`):
+  | 프로젝트 | 커밋 | 배포 ID |
+  |---|---|---|
+  | arkone-cheongna-staff | 6fc3562 | dpl_B8EUbhxsjWknMeXezcXqCo6Z5zN2 |
+  | prugio-cheongna | dddec35 | dpl_CKDEv87Zdu5SnTM5eqAx5AgWNzzf |
+  | prugio-site | f3d668d | dpl_GD21e3qLeQaGFTEE339porHTUrn4 |
+  | arkone-prugio(4·5번 도메인) | efc1821 | dpl_FhbYWxWQxjFL8ww526C9AkxgXmiA |
+  | cheongna-arkone-prugio(b-restore) | 3dfda47 | dpl_9Mtmq58bLVCBpgXk7VQQStXcybJt |
+  | cheongna-arkone-prugio-main | 9a6d063 | dpl_7HHZevJoM5hSH2fTiJ6k8tPSaC7h |
+  - 되돌림 대상은 §15 의 5차 배포 ID(억원대판)다.
+  - 운영 확인: 7개 도메인 상가 상세(PC 1440·모바일 390) 모두 `priceMode:"exact"`, 점포 패널 원 단위 금액·부가세 포함 합계 표시, 가로 넘침 0, 콘솔 오류 0.
+  - 범례(3억원대~6억원대)와 층 선택 칩의 층별 가격대 요약은 정확 금액 모드에서도 의도적으로 남긴 표기다.
