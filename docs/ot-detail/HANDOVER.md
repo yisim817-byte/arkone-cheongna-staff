@@ -89,4 +89,21 @@
 - 전단 v3(A4 8쪽): `node docs/ot-detail/flyer/make_flyer.cjs --fonts <Pretendard woff2 폴더> --out <파일.pdf> [--staff-org … --staff-name … --staff-title …]`
   숫자는 ot-data.json 에서만 가져온다. 담당자 이름은 저장소에 넣지 않고 실행 인자로만 넘긴다(없으면 담당 표기 없이 생성).
   v2 대비: 평 표기 삭제(㎡만), 법인 청약은 은행 지점 방문만 가능(공고 1385행) 추가, '시행 ㈜청라스마트시티 · 시공 대우건설' 추가,
-  출처 문구 '오피스텔 분양광고(2026.11.20) 기준, 세부 내용은 공고문 우선'. 견본주택 오픈 12.4(금)은 공고문에 없는 일정이라 PM 확인 대상.
+  출처 문구 '오피스텔 분양광고(2026.11.20) 기준, 세부 내용은 공고문 우선'. 견본주택 오픈 12.4(금)은 공고문에 없지만 PM 확정(2026-12-03). v3 인쇄 사용 승인.
+
+## 9. 운영 배포 (2026-12-03, PM 승인)
+운영은 main 이 아니라 작업 브랜치를 Vercel production 으로 직접 배포하는 방식이다(각 저장소 main 은 운영보다 뒤처져 있음, git 자동 배포 꺼짐).
+이번에도 `claude/modest-thompson-krux9v` HEAD(= 직전 운영 커밋 + 오피스텔 작업만)를 production 으로 새로 빌드했다. main 은 건드리지 않았다.
+6번 도메인(www.청라푸르지오.site)은 Vercel 프로젝트 `cheongna-arkone-prugio`(저장소 cheongna-prugio-b-restore)가 서비스한다.
+
+| # | Vercel 프로젝트 | 새 운영 배포 | 직전 운영(롤백 대상) |
+|---|---|---|---|
+| 1 | arkone-cheongna-staff | dpl_9YopqacgCUHgeB9291w3gTRmtQda (0258088) | dpl_4TxtdnMV2j74EVqpWux31ub6sgv8 (e311ab2) |
+| 2 | prugio-cheongna | dpl_DRsLzPstf3TQ89bA47GRwcCFrE8G (daec114) | dpl_4vHWu89T44GogfQbzUjnYg1uyzWH (6f83d4f) |
+| 3 | prugio-site | dpl_BNRYwwv8BG7ZcNBTncddqttg5mbV (4abda77) | dpl_6kVgbajs4iT3Kdtc9pFTiFBQjskc (946d7bb) |
+| 4·5 | arkone-prugio | dpl_9hG76D3rJUaXztcX1SyLDEL23abs (9a3b106) | dpl_6cSyedfDABDz8euSdBnaMqVUthG2 (80433a1) |
+| 6 | cheongna-arkone-prugio | dpl_BdJYyLQtiAiHejaUZFqGnSJYBKgn (3205942) | dpl_4kEzsLEXR1amBtKMJ2EfzZPuqDA8 (306949f) |
+| 7 | cheongna-arkone-prugio-main | dpl_EtgtvazAeswzQZY7MomACtxBrrP1 (d089000) | dpl_7AGD5sjkEaQusCQsEVzARCfuHQZH (773a5e9) |
+
+실도메인 확인: 7개 도메인 모두 홈·오피스텔 페이지 200, 위젯·사진 12장 로드, 카드 전용 105.99㎡, 확대 보기, 390폭 가로 넘침 0, 콘솔 에러 0
+(검증 브라우저는 광고 픽셀·분석 요청을 막고 돌렸다). 4·5번 메타 픽셀, 6번 FAQ 공고번호 문구 등 직전 운영 내용 유지 확인.
