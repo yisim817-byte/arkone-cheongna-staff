@@ -206,3 +206,15 @@
 - 운영 배포 4차(2026-12-03, `claude/ecstatic-tesla-n0rc8w`, 1~3번만, 상가 미포함): 1번 dpl_GC8oCpNrv7iZ8zJzfNi8yhAhAbru(a5f7c9b) · 2번 dpl_AfUFBSmsgZMDM891FjoUEsv82vcm(bbe025c) · 3번 dpl_tB7beKYgdGgmnEd6M5aPk1hfPUk8(931a9a0), 모두 READY.
   - 되돌리기 대상(3차): 1번 dpl_H2MSS1zudqUVGmTbk27N7cZtUgMi · 2번 dpl_2nrrGsL5f3nn9EG7TWJzJND4gaz5 · 3번 dpl_Ga2jVteA6WWsHZVuD8pe6t83xaeS.
   - 운영 도메인 확인: 1·2·3번 PC 1440·모바일 390 배너 버튼 클릭 → /officetel, 상세 카드 8개, 가로 넘침 0, 콘솔 오류 0. `/commercial` 은 404(상가 미공개 유지).
+
+## 15. 운영 배포 5차: 상가 상세페이지 공개 (2026-12-03, PM 승인 '상가 상세페이지 공개 · 아크 피크 다 공개 · 대략적인 가격 노출')
+- 6개 프로젝트 모두 `claude/ecstatic-tesla-n0rc8w` 에서 배포(1~3번은 배너 '클릭' 수정 위에 상가를 합침). 모두 READY.
+  1번 dpl_ChY3ieWCYEy1p6xYd8AUyeDSPi4y(44394a6) · 2번 dpl_7247CS1ybzbZWncxKKWZTUWs9U5Y(7455efc) · 3번 dpl_23A1pwzb7JwiUoDg8mKC7W3NYkfT(fe92bd6)
+  4·5번 dpl_DmqE2QHMUiubZ51eF8zSEVH2F2AA(75ee3ce) · 6번 dpl_64jgg47mcMdDh7Uj4r2bDLLaN3ex(b67a652) · 7번 dpl_Ty7apJGkajrDrR1fLGG6RD5FuRWj(b2cec99)
+  - 되돌리기 대상: 1번 dpl_GC8oCpNrv7iZ8zJzfNi8yhAhAbru · 2번 dpl_AfUFBSmsgZMDM891FjoUEsv82vcm · 3번 dpl_tB7beKYgdGgmnEd6M5aPk1hfPUk8(4차)
+    4·5번 dpl_DvjBfG2wkPjxtFemM8rPxsZ2awaF · 6번 dpl_3Cq6bfF2bvWWe1qewXJnEs1huUwK · 7번 dpl_67dt3BePm4k26tu1U2uw2BKvpwWP(3차).
+- 공개 범위: 아크원 43 · 피크원 53, 분양가는 억원대만(§13). 공개 데이터 파일에도 호실별 금액 없음(`make_range.py`).
+- 운영 도메인 확인(7개, PC 1440·모바일 390): 상세 페이지 200, 데이터 priceMode range·호실별 금액 없음, 타일 아크원 1층 18·피크원 1층 29,
+  화면 글자에 원 단위 금액·'대지비·건축비·부가세 포함 합계' 없음, 가로 넘침 0, 콘솔 오류 0. 1~3번 상단 배너 '클릭' 유지.
+- 주의(노출 이력): 2026-12-03 오전 `claude/modest-thompson-krux9v` 에 정확 금액 데이터(cm-data.json 정확 금액, 1번 `docs/cm-detail/cm_prices.json`)를 push 했다.
+  1·2·3·4·7번 저장소는 GitHub 공개 저장소라 그 브랜치에서 누구나 볼 수 있다(6번 b-restore 는 비공개). 조치는 PM 결정에 따른다.
