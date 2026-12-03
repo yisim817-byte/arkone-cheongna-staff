@@ -3,7 +3,8 @@ import { Photo, Shell, SourceNote, SubHero, pageHead } from "@/components/layout
 import { HISTORY, img } from "@/data/content";
 
 export const Route = createFileRoute("/brand")({
-  head: () => pageHead("히스토리", "/brand", { canonical: false }),
+  // pageHead 는 (title, path) 두 인자만 받는다. 셋째 인자는 원래 무시되던 값이라 빼도 출력(canonical·robots)은 같다(타입 검사 통과용).
+  head: () => pageHead("히스토리", "/brand"),
   component: Page,
 });
 
