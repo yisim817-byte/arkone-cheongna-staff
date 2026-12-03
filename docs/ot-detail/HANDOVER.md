@@ -166,3 +166,25 @@
 - 커피쿠폰 기간 12.5(토) → 12.6(일): 상단 띠 `(~12.6 일)`, 팝업 카드 `~ 12월 6일(일)까지`, 랜딩 쿠폰 카드 `data-lv1-on="~2026-12-06"`·`~12.6(일)`.
   12.7(월) 0시(KST)부터 세 곳 모두 자동으로 사라진다.
 - 손대지 않은 것: 팝업 카드 '견본주택 12월 4일(금) 오픈 예정', prereg.js wo27 '12.4(금) 견본주택 오픈 예정'(자동 노출 꺼짐). 전단 v3.1 처럼 '예정' 삭제 여부는 PM 결정 대기.
+- 운영 배포 3차(2026-12-03, PM 지시 '스벅이벤트 12월6일까지로 변경하라'): 위 12번 커밋을 6개 프로젝트 production 으로 배포, READY 확인.
+  라이브 7도메인에서 팝업 `~ 12월 6일(일)까지`·상단 띠 `(~12.6 일)`·홈 쿠폰 카드 `~12.6(일)` 확인, 12.5 표기 0.
+  - 배포 ID: staff dpl_H2MSS1zudqUVGmTbk27N7cZtUgMi · prugio-cheongna dpl_2nrrGsL5f3nn9EG7TWJzJND4gaz5 · prugio-site dpl_Ga2jVteA6WWsHZVuD8pe6t83xaeS ·
+    arkone-prugio dpl_DvjBfG2wkPjxtFemM8rPxsZ2awaF · cheongna-arkone-prugio(b-restore) dpl_3Cq6bfF2bvWWe1qewXJnEs1huUwK · main dpl_67dt3BePm4k26tu1U2uw2BKvpwWP
+  - 되돌릴 곳(직전 운영): staff dpl_Dc14UFZMP1PDVdESxvnwpHJPhmjS · prugio-cheongna dpl_TvnopE4xh12pwSTvXGDBK8qKdsmS · prugio-site dpl_DXLuvb6pYnUo8sbnEj8q7h29kZom ·
+    arkone-prugio dpl_2Ta9JmQGUuk7TH94QkUvvt3Wv5b8 · b-restore dpl_EdELTU884tuVYKbqLKLE1HUEncxm · main dpl_CjHb1VJDbc3ibi9cZfHe5DZtabwD
+
+## 13. 상가(근린생활시설) 상세 페이지 (2026-12-03, PM 지시 '상가도 마찬가지로 이번에 받은 자료로 업데이트') — 커밋·push 만, 운영 배포 전
+- 자료: 근린생활시설 면적·가격표(2026.12.02) 피크원·아크원 2종, 1·2층 점포사이즈 도면, 대지경계선 도로거리, 상가 교육자료(2차).
+  교육자료·도면 원본은 '직원 교육용·사업주체/대행사 동의 없이 배포·편집 금지' 표기가 있어 저장소·사이트에 넣지 않았다(이미지 미사용, 사실만 옮김).
+- 데이터: `docs/cm-detail/parse_prices.py`(가격표 텍스트 → 96행) → `cm_prices.json` → `build_cm_data.py` → `public/cm/cm-data.json`.
+  검산: 96행 모두 대지비+건축비=분양가(부가세 별도), +부가세=합계, 부가세=건축비×10%, ㎡×0.3025=평, 전용/계약=전용률. 배치도는 층별로 모든 호실을 정확히 한 번 포함.
+- 위젯: `public/cm/cmd.js`·`cmd.css`(`.cmd` 아래로 한정, otd 와 같은 색). 블록 탭(아크원 M5 43 · 피크원 B1 53) → 층(1·2) → 개략 배치도 타일(분양가 억원대 색) → 점포 패널(분양가·부가세·합계·대지비·건축비·3.3㎡당·면적) → 층별 표.
+  - 블록 탭 고정은 PC(1024px 이상)만. 모바일은 상단 띠·헤더가 이미 높아 고정하지 않는다.
+  - `cm-data.json` 의 `priceMode` 를 `"range"` 로 바꾸면 호실별 금액 대신 억원대만 보인다(재빌드 불필요, 데이터만 교체).
+  - 점포 버튼: 1번·4번·6번·7번 `/register?product=commercial`(6번은 같은 페이지 `#inquiry`, 상가 자동 선택), 2·3번은 /register 가 /visit 으로 넘어가서 기존 대표번호 tel 링크('전화 상담').
+- 페이지: 1~3번 `/commercial`, 4번 `/pages/commercial`, 6번 `public/commercial/index.html`(옛 개요·'경명대로' 표기 삭제, FAQ 도로 표기 비즈니스로 28m·첨단동로 20m로 수정), 7번 `commercial.html`(officetel.html 틀).
+- 연결: 헤더·전체메뉴 '근린생활시설' 버튼 → 상세 페이지. 'COMING SOON' 상가 팝업 삭제, 옛 해시 `#popup_soon_commercial`·`data-popup-soon="commercial"` 는 상세 페이지로 보낸다.
+  홈 랜딩 상업시설 섹션: 문구 '아크원 43개 · 피크원 53개, 총 96개 점포', '점포 배치·분양가 보기' 버튼 추가(기존 전화·등록 버튼 유지). 카드 '구분' 줄 → '점포 아크원 43 · 피크원 53개'.
+  - 6·7번 정적 HTML 은 직접 수정(6번 `node src/build.mjs` 는 실행하지 않음 — 다시 생성하면 이 변경이 덮인다).
+- 확인: 1~4번 build·typecheck 통과, 6개 빌드(1~4 미리보기, 6·7 정적 서버) PC 1440·모바일 390 에서 타일 선택·층 전환·표→배치도 이동·블록 탭·키보드 화살표, 가로 넘침 0, 콘솔 오류 0(로컬 주소의 기존 supabase CORS 제외).
+- PM 결정 대기: ① 점포별 정확한 분양가 공개 vs 억원대만(`priceMode`) ② 피크원 포함 공개 여부 ③ 상가 공급 방식·광고 시점(시행사 확인). 결정 전 운영 배포하지 않는다.
