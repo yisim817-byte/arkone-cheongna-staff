@@ -120,5 +120,30 @@
   - 4·5번 `/pages/officetel`: 일정·자격·공급금액 표, FAQ(구조화 데이터 포함) 삭제 → 위젯만.
   - 6번 `/officetel`: COMING SOON 히어로·개요·타입·멀티 발코니·입지·FAQ(구조화 데이터 포함) 삭제 → 위젯만. `/unit` 의 옛 오피스텔 타입표(9월 사업자료, 1050A 표기) 삭제 → 상세 링크.
   - 7번 `units.html`: 옛 '오피스텔 타입 안내'(1050A 표기) 삭제 → 상세 링크. 6·7번 `soon-pop.js` 오피스텔 팝업 삭제.
-- 남은 옛 타입 코드(1050A 등)는 FAQ 문장에만 있다: 3번 `src/data/seo.ts`, 6번 `/unit` FAQ, 7번 `information.html`·`units.html` FAQ·`data/project.json`. 통일 여부 PM 결정.
+- 옛 타입 코드(1050A 등)는 PM 지시로 분양광고 표기(105OA 등, 영문 O)로 통일 완료: 3번 `src/data/seo.ts`, 6번 `src/seo.mjs`·`src/content.mjs`·`/unit` FAQ,
+  7번 `information.html`·`units.html`·`data/project.json`. 남은 1050A 는 서비스되지 않는 파일뿐이다
+  (6번 `__grok/wo33-parked/*.parked`, `docs/official-content/README.md`, `tools/ot_main_20261122.py`).
+  6번 `tools/ot_main_20261122.py` 는 옛 오피스텔 본문을 다시 쓰는 생성기라 다시 돌리지 않는다(삭제한 본문·1050A 가 되살아난다).
 - 전단 v3.1: 견본주택 오픈 '12.4(금) 예정' → '12.4(금)'(PM 확정). 나머지 v3 와 같다.
+
+## 11. 운영 배포 2차·옵션 원본 대조 (2026-12-03, PM 승인)
+- 배너·삭제·표기 통일 운영 배포(모두 READY, 도메인 연결 확인):
+
+| 프로젝트 | 배포 ID | 커밋 | 되돌릴 곳(직전 운영) |
+|---|---|---|---|
+| arkone-cheongna-staff | dpl_8KDHcgL29ohn6cuoHxUGfqsGiZ8s | 0b1cb5f | dpl_9YopqacgCUHgeB9291w3gTRmtQda |
+| prugio-cheongna | dpl_8dkAfwQbo6SnieSaoLhwRUwaVLSL | 5be6ff1 | dpl_DRsLzPstf3TQ89bA47GRwcCFrE8G |
+| prugio-site | dpl_AaGhKW4a6egKk1oiqvjedX5hUi7M | c505bbc | dpl_BNRYwwv8BG7ZcNBTncddqttg5mbV |
+| arkone-prugio | dpl_HYkRpPGaYrWKScTi3neDx89uueHS | 783c69d | dpl_9hG76D3rJUaXztcX1SyLDEL23abs |
+| cheongna-arkone-prugio (6번 저장소 b-restore) | dpl_DeKoM1GuqoM6vnye9a3XWDc5iv9i | ceb5605 | dpl_BdJYyLQtiAiHejaUZFqGnSJYBKgn |
+| cheongna-arkone-prugio-main | dpl_4uSnnnYURiE4snMgqBJ3qqggWLcu | 082954d | dpl_EtgtvazAeswzQZY7MomACtxBrrP1 |
+
+- 실서버 확인(7개 도메인, PC 1440·모바일 390): 배너 첫 줄 오피스텔(D-4), 버튼 → 상세 페이지, 위젯 8타입 카드, 옛 오피스텔 문구 없음,
+  가로 넘침 0, 콘솔 오류 0. 옛 해시 `#popup_soon_officetel` 은 1·4·5·6·7번에서 상세로 이동. 2·3번 홈(랜딩)은 원래 팝업이 없던 화면이라 홈에 머문다.
+  1050A 등 옛 코드: 3·6·7번 주요 페이지 실서버 0건.
+- 옵션 원본 대조: Drive `2026950089 청라 아크원 푸르지오 입주자모집광고문.pdf`(오피스텔 분양광고, 61쪽) 표를 이미지로 대조.
+  - 현관중문 2안(121OB·136OA·136OB): 공고 표기는 '원슬라이딩 자동중문+ / 시트판넬'. 데이터의 '원슬라이딩 시트판넬 자동중문+' 를
+    '원슬라이딩 자동중문 + 시트판넬' 로 고쳤다(27쪽). 금액은 원래 맞았다.
+  - 빌트인 정수기: 공고 39쪽 표가 CP-AAS100BDS=화이트, CP-AAS100BW=실버로 같은 줄에 적혀 있다. 데이터와 같다(수정 없음).
+  - 시스템청정환기: 공고 39쪽 표의 모델명 칸이 비어 있다. 데이터도 제조사(삼성전자)만 적는다(수정 없음).
+  - 그 밖의 옵션 설명 문장도 공고 표와 전수 대조했다(조명·발코니·주방·냉장고장은 줄바꿈 때문에 이미지로 확인). 차이는 현관중문 1건뿐.
