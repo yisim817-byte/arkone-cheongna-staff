@@ -1,0 +1,29 @@
+{
+ "site": "S1",
+ "variant": "s1",
+ "at": "2026-11-29T01:32:03.136Z",
+ "edits": [
+  "src/components/layout.tsx: import 추가",
+  "src/components/layout.tsx: 홈 FAQ JSON-LD 끄기(화면에 FAQ 없음)",
+  "src/data/seo.ts: \"/\" title·description",
+  "src/routes/index.tsx: import 추가",
+  "src/routes/index.tsx: 홈 head 에 랜딩 CSS",
+  "src/components/official-main.tsx: import 추가",
+  "src/components/official-main.tsx: SCENES_FULL",
+  "src/components/official-main.tsx: SCENES 선택",
+  "src/components/official-main.tsx: NAV_ITEMS_FULL",
+  "src/components/official-main.tsx: NAV_ITEMS 선택",
+  "src/components/official-main.tsx: 히어로 SCROLL 링크",
+  "src/components/official-main.tsx: 공식 메인 구간 감싸기(시작)",
+  "src/components/official-main.tsx: 공식 메인 구간 감싸기(끝)",
+  "src/components/role.tsx: import 추가",
+  "src/components/role.tsx: RoleHome 본문 → 랜딩",
+  "src/components/landing-v1.tsx 새 파일",
+  "src/landing-v1/landing-v1.s1.html 새 파일",
+  "public/landing-v1/ 복사"
+ ],
+ "before": {
+  "title": "청라 아크원 푸르지오 청약 일정·공급 안내",
+  "description": "청라 아크원 푸르지오(APT) 입주자모집공고 게시 2026.10.22(목) · 특별공급 11.02(월) · 1순위 11.03(화) · 2순위 11.04(수) · 당첨자 발표 11.10(화). 총 868세대(전용 84·103㎡)."
+ }
+}

@@ -7,23 +7,23 @@ const KEY = "arkone-staff-popup-day";
 const CARDS = [
   {
     src: "/popups/briefing.jpg",
-    alt: `아파트 사업설명회. 토·일 14:00, 16:00. 홍보관. 예약 대표번호 ${PROJECT_PHONE_DISPLAY}. 9월 27일은 일요일만.`,
+    alt: `아파트 사업설명회. 토·일 14:00, 16:00. 예약 대표번호 ${PROJECT_PHONE_DISPLAY}. 9월 27일은 일요일만.`,
     href: "/contact",
     label: "오시는 길",
     phone: true,
   },
   {
     src: img("/upload/popup/20260921144204_6313.jpg"),
-    alt: "관심고객 이벤트. 기간 2026.9.30–11.29.",
-    href: "/register",
-    label: "관심고객등록",
+    alt: "사전고객 이벤트. 기간 2026.9.30–11.29.",
+    href: "/visit",
+    label: "전화로 방문예약",
     phone: false,
   },
   {
     src: "/popups/consult-event.jpg",
     alt: `청약상담센터 이벤트. 문의 대표번호 ${PROJECT_PHONE_DISPLAY}.`,
     href: "/contact",
-    label: "홍보관 위치",
+    label: "방문 안내",
     phone: true,
   },
   {
@@ -35,7 +35,7 @@ const CARDS = [
   },
   {
     src: img("/upload/popup/20260921144213_6678.jpg"),
-    alt: "유사 홈페이지 주의. 이 직원용 사이트는 공식 홈페이지가 아닙니다.",
+    alt: "유사 홈페이지 주의",
     href: "/privacy",
     label: "안내 보기",
     phone: false,

@@ -27,7 +27,16 @@ type Lead = {
   entry_path: string;
   notify_status: string;
   notify_detail: string | null;
+  product: string | null;
 };
+
+// R21: 고객군 표시. 값이 없으면(R21 이전 접수) 「-」.
+function productLabel(value: string | null): string {
+  if (value === "apt") return "아파트";
+  if (value === "officetel") return "오피스텔";
+  if (value === "commercial") return "상가";
+  return "-";
+}
 
 type Account = { login_id: string; role: string; must_change_password: boolean };
 
@@ -43,6 +52,10 @@ type Snap = {
     missingSms: string[];
   };
   leads: Lead[];
+  visits: {
+    receipt_no: string; name: string; phone: string; visit_date: string | null; visit_slot: string;
+    interest: string | null; created_at: string; is_test: boolean; notify_status: string | null; status: string;
+  }[];
   accounts: Account[];
 };
 
@@ -186,6 +199,22 @@ function Page() {
                 <ChangePassword loginId={snap.loginId} />
               </section>
             )}
+            {snap.visits.length ? (
+              <section className="mt-6 text-sm" aria-label="모델하우스 방문예약">
+                <h2 className="font-medium">모델하우스 방문예약 ({snap.visits.length})</h2>
+                <ul className="mt-2 divide-y divide-line border-y border-line">
+                  {snap.visits.map((v) => (
+                    <li key={v.receipt_no} className="py-3">
+                      <p className="font-medium">{v.receipt_no} · {v.name}{v.is_test ? " · 테스트" : ""}</p>
+                      <p className="mt-1 text-muted">
+                        {formatPhone(v.phone)} · 방문희망 {v.visit_date ?? "날짜 미선택(전화 확인)"} {({ AM: "오전", PM: "오후", ANY: "시간 상관없음" } as Record<string, string>)[v.visit_slot] ?? v.visit_slot} · 관심 {v.interest ?? "미선택"}
+                      </p>
+                      <p className="mt-1 text-muted">{v.created_at} · 알림 {v.notify_status ?? "-"}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
             <ul className="mt-6 divide-y divide-line border-y border-line">
               {snap.leads.map((lead) => (
                 <li key={lead.receipt_no} className={`py-4 text-sm ${receipt === lead.receipt_no ? "bg-line/60" : ""}`}>
@@ -194,7 +223,7 @@ function Page() {
                     <p>{STATUS[lead.notify_status] ?? lead.notify_status}</p>
                   </div>
                   <p className="mt-1 text-muted">
-                    {formatPhone(lead.phone)} · {lead.birth6} · {lead.sido} {lead.sigungu} {lead.dong}
+                    고객군 {productLabel(lead.product)} · {formatPhone(lead.phone)} · {lead.birth6} · {lead.sido} {lead.sigungu} {lead.dong}
                   </p>
                   <p className="mt-1 text-muted">{lead.created_at} · {lead.entry_path}{lead.notify_detail ? ` · ${lead.notify_detail}` : ""}</p>
                   <div className="mt-3 flex gap-2">
@@ -276,7 +305,7 @@ function ChangePassword({ loginId, first = false }: { loginId: string; first?: b
   }
 
   return (
-    <form onSubmit={onSubmit} className={first ? "mt-8 max-w-md space-y-3 border border-ink p-5 text-sm" : "max-w-md space-y-3 text-sm"} noValidate>
+    <form method="post" onSubmit={onSubmit} className={first ? "mt-8 max-w-md space-y-3 border border-ink p-5 text-sm" : "max-w-md space-y-3 text-sm"} noValidate>
       <h2 className="font-medium">{first ? "처음 로그인 — 비밀번호를 바꿔 주세요" : "내 비밀번호 변경"}</h2>
       {first ? <p className="leading-6 text-muted">발급받은 임시 비밀번호를 새 비밀번호로 바꿔야 접수 목록이 열립니다. 바꾼 뒤에는 새 비밀번호로 다시 로그인합니다.</p> : null}
       <input type="text" name="username" autoComplete="username" value={loginId} readOnly hidden />
@@ -305,9 +334,9 @@ function formatPhone(value: string) {
 }
 
 function downloadCsv(leads: Lead[]) {
-  const header = ["접수번호", "성명", "휴대전화", "생년월일앞6", "시도", "시군구", "동", "등록시각", "유입", "알림상태"];
+  const header = ["접수번호", "성명", "휴대전화", "생년월일앞6", "시도", "시군구", "동", "등록시각", "유입", "알림상태", "고객군"];
   const lines = [header, ...leads.map((lead) => [
-    lead.receipt_no, lead.name, lead.phone, lead.birth6, lead.sido, lead.sigungu, lead.dong, lead.created_at, lead.entry_path, lead.notify_status,
+    lead.receipt_no, lead.name, lead.phone, lead.birth6, lead.sido, lead.sigungu, lead.dong, lead.created_at, lead.entry_path, lead.notify_status, productLabel(lead.product),
   ])];
   const csv = lines.map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\n");
   const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });

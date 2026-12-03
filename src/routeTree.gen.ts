@@ -10,26 +10,37 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R103bRouteImport } from './routes/103b'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as BrandRouteImport } from './routes/brand'
 import { Route as ChangeinfoRouteImport } from './routes/changeinfo'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DocnormalRouteImport } from './routes/docnormal'
 import { Route as DocspecialRouteImport } from './routes/docspecial'
+import { Route as EventRouteImport } from './routes/event'
 import { Route as LocationRouteImport } from './routes/location'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as OverviewRouteImport } from './routes/overview'
+import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VideoRouteImport } from './routes/video'
+import { Route as VisitRouteImport } from './routes/visit'
+import { Route as ApiVisitRouteImport } from './routes/api/visit'
 import { Route as EventAptRouteImport } from './routes/event.apt'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R103bRoute = R103bRouteImport.update({
+  id: '/103b',
+  path: '/103b',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -47,6 +58,11 @@ const ChangeinfoRoute = ChangeinfoRouteImport.update({
   path: '/changeinfo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -60,6 +76,11 @@ const DocnormalRoute = DocnormalRouteImport.update({
 const DocspecialRoute = DocspecialRouteImport.update({
   id: '/docspecial',
   path: '/docspecial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventRoute = EventRouteImport.update({
+  id: '/event',
+  path: '/event',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationRoute = LocationRouteImport.update({
@@ -82,6 +103,11 @@ const OverviewRoute = OverviewRouteImport.update({
   path: '/overview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlansRoute = PlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PremiumRoute = PremiumRouteImport.update({
   id: '/premium',
   path: '/premium',
@@ -102,10 +128,20 @@ const VideoRoute = VideoRouteImport.update({
   path: '/video',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventAptRoute = EventAptRouteImport.update({
-  id: '/event/apt',
-  path: '/event/apt',
+const VisitRoute = VisitRouteImport.update({
+  id: '/visit',
+  path: '/visit',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiVisitRoute = ApiVisitRouteImport.update({
+  id: '/api/visit',
+  path: '/api/visit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventAptRoute = EventAptRouteImport.update({
+  id: '/apt',
+  path: '/apt',
+  getParentRoute: () => EventRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -115,59 +151,77 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/103b': typeof R103bRoute
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
   '/docspecial': typeof DocspecialRoute
+  '/event': typeof EventRouteWithChildren
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/overview': typeof OverviewRoute
+  '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/video': typeof VideoRoute
+  '/visit': typeof VisitRoute
+  '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/103b': typeof R103bRoute
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
   '/docspecial': typeof DocspecialRoute
+  '/event': typeof EventRouteWithChildren
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/overview': typeof OverviewRoute
+  '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/video': typeof VideoRoute
+  '/visit': typeof VisitRoute
+  '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/103b': typeof R103bRoute
   '/admin': typeof AdminRoute
   '/brand': typeof BrandRoute
   '/changeinfo': typeof ChangeinfoRoute
+  '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/docnormal': typeof DocnormalRoute
   '/docspecial': typeof DocspecialRoute
+  '/event': typeof EventRouteWithChildren
   '/location': typeof LocationRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
   '/overview': typeof OverviewRoute
+  '/plans': typeof PlansRoute
   '/premium': typeof PremiumRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/video': typeof VideoRoute
+  '/visit': typeof VisitRoute
+  '/api/visit': typeof ApiVisitRoute
   '/event/apt': typeof EventAptRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
@@ -175,79 +229,102 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/103b'
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/compare'
     | '/contact'
     | '/docnormal'
     | '/docspecial'
+    | '/event'
     | '/location'
     | '/login'
     | '/news'
     | '/overview'
+    | '/plans'
     | '/premium'
     | '/privacy'
     | '/register'
     | '/video'
+    | '/visit'
+    | '/api/visit'
     | '/event/apt'
     | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/103b'
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/compare'
     | '/contact'
     | '/docnormal'
     | '/docspecial'
+    | '/event'
     | '/location'
     | '/login'
     | '/news'
     | '/overview'
+    | '/plans'
     | '/premium'
     | '/privacy'
     | '/register'
     | '/video'
+    | '/visit'
+    | '/api/visit'
     | '/event/apt'
     | '/api/auth/$'
   id:
     | '__root__'
     | '/'
+    | '/103b'
     | '/admin'
     | '/brand'
     | '/changeinfo'
+    | '/compare'
     | '/contact'
     | '/docnormal'
     | '/docspecial'
+    | '/event'
     | '/location'
     | '/login'
     | '/news'
     | '/overview'
+    | '/plans'
     | '/premium'
     | '/privacy'
     | '/register'
     | '/video'
+    | '/visit'
+    | '/api/visit'
     | '/event/apt'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R103bRoute: typeof R103bRoute
   AdminRoute: typeof AdminRoute
   BrandRoute: typeof BrandRoute
   ChangeinfoRoute: typeof ChangeinfoRoute
+  CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   DocnormalRoute: typeof DocnormalRoute
   DocspecialRoute: typeof DocspecialRoute
+  EventRoute: typeof EventRouteWithChildren
   LocationRoute: typeof LocationRoute
   LoginRoute: typeof LoginRoute
   NewsRoute: typeof NewsRoute
   OverviewRoute: typeof OverviewRoute
+  PlansRoute: typeof PlansRoute
   PremiumRoute: typeof PremiumRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   VideoRoute: typeof VideoRoute
-  EventAptRoute: typeof EventAptRoute
+  VisitRoute: typeof VisitRoute
+  ApiVisitRoute: typeof ApiVisitRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -258,6 +335,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/103b': {
+      id: '/103b'
+      path: '/103b'
+      fullPath: '/103b'
+      preLoaderRoute: typeof R103bRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -281,6 +365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChangeinfoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -300,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/docspecial'
       fullPath: '/docspecial'
       preLoaderRoute: typeof DocspecialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/event': {
+      id: '/event'
+      path: '/event'
+      fullPath: '/event'
+      preLoaderRoute: typeof EventRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/location': {
@@ -330,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OverviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plans': {
+      id: '/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof PlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/premium': {
       id: '/premium'
       path: '/premium'
@@ -358,12 +463,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/visit': {
+      id: '/visit'
+      path: '/visit'
+      fullPath: '/visit'
+      preLoaderRoute: typeof VisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/visit': {
+      id: '/api/visit'
+      path: '/api/visit'
+      fullPath: '/api/visit'
+      preLoaderRoute: typeof ApiVisitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/event/apt': {
       id: '/event/apt'
-      path: '/event/apt'
+      path: '/apt'
       fullPath: '/event/apt'
       preLoaderRoute: typeof EventAptRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof EventRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -375,23 +494,38 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EventRouteChildren {
+  EventAptRoute: typeof EventAptRoute
+}
+
+const EventRouteChildren: EventRouteChildren = {
+  EventAptRoute: EventAptRoute,
+}
+
+const EventRouteWithChildren = EventRoute._addFileChildren(EventRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R103bRoute: R103bRoute,
   AdminRoute: AdminRoute,
   BrandRoute: BrandRoute,
   ChangeinfoRoute: ChangeinfoRoute,
+  CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   DocnormalRoute: DocnormalRoute,
   DocspecialRoute: DocspecialRoute,
+  EventRoute: EventRouteWithChildren,
   LocationRoute: LocationRoute,
   LoginRoute: LoginRoute,
   NewsRoute: NewsRoute,
   OverviewRoute: OverviewRoute,
+  PlansRoute: PlansRoute,
   PremiumRoute: PremiumRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   VideoRoute: VideoRoute,
-  EventAptRoute: EventAptRoute,
+  VisitRoute: VisitRoute,
+  ApiVisitRoute: ApiVisitRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

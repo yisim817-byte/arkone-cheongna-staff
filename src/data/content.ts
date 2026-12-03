@@ -1,5 +1,6 @@
 export const SITE_ID = "arkone-cheongna-staff";
-export const OFFICIAL = "https://arkone-prugio.com";
+// 작업지시서 12 (2026-10-22): 공식 홈페이지 서버 주소 의존 제거 — 같은 이미지를 이 저장소 public/resources·public/upload 로 옮겨 자기 경로로 쓴다.
+export const OFFICIAL = "";
 export const img = (path: string) => `${OFFICIAL}${encodeURI(path)}`;
 
 export const PROJECT_PHONE_DISPLAY = "1666-4250";
@@ -35,6 +36,8 @@ export const NAV: NavItem[] = [
     href: "/premium",
     children: [{ label: "프리미엄", href: "/premium" }],
   },
+  // PM 지시(2026-10-22): 평면도·공급금액 한 페이지
+  { label: "평면·분양가", en: "PLANS", href: "/plans" },
   {
     label: "청약안내",
     en: "INFORMATION",
@@ -43,6 +46,8 @@ export const NAV: NavItem[] = [
       { label: "변경된 청약제도", href: "/changeinfo" },
       { label: "특별공급 안내", href: "/docspecial" },
       { label: "일반공급 안내", href: "/docnormal" },
+      { label: "103㎡B 선착순 안내", href: "/103b" },
+      { label: "아파트 vs 오피스텔 비교", href: "/compare" },
     ],
   },
   {
@@ -54,7 +59,9 @@ export const NAV: NavItem[] = [
       { label: "홍보영상", href: "/video" },
     ],
   },
-  { label: "관심고객등록", en: "REGISTER", href: "/register" },
+  // 작업지시서 13: 모델하우스 방문예약 전용 페이지
+  { label: "견본주택 안내", en: "MODEL HOUSE", href: "/event" },
+  { label: "방문예약", en: "VISIT", href: "/visit" },
 ];
 
 export const OVERVIEW_ROWS: [string, string][] = [
@@ -62,48 +69,31 @@ export const OVERVIEW_ROWS: [string, string][] = [
   ["대지면적", "35,306.00㎡ / 10,680.07py"],
   ["건축면적", "12,278.4410㎡"],
   ["연면적", "APT 173,952.7508㎡ · OT 245,645.4826㎡ · 상업시설 4,959.8424㎡"],
-  ["건축규모", "지하 5층~지상 49층, 6개 동, 1,855가구"],
+  ["건축규모", "지하 5층~지상 49층, 6개 동, 1,855세대·실"],
   ["주택형", "APT 868세대 전용 84㎡·103㎡ / OT 987실 전용 105㎡·121㎡·136㎡ / 상업시설 1~2층"],
   ["주차", "총 3,124대 (APT 1,389 · OT 1,695 · 상업 40)"],
 ];
 
 export const HISTORY = [
-  ["2026", "청라하늘대교 (개통), 하나드림타운 (예정)"],
+  ["2026", "청라하늘대교 (개통), 하나드림타운 (준공·개관)"],
   ["2028", "돔구장&스타필드 청라 (개장 예정)"],
   ["2029", "서울아산청라병원 (예정)"],
   ["2031", "영상문화복합단지 (계획)"],
-  ["시기 미정", "7호선 국제업무단지역 (예정 · 개통 시기 미정), 청라 피크원 푸르지오 (예정), 청라 아크원 푸르지오 (예정)"],
+  ["시기 미정", "7호선 국제업무단지역 (예정 · 개통 시기 미정), 청라 피크원 푸르지오, 청라 아크원 푸르지오 (2026.10 분양)"],
 ];
 
 export const PLACES = [
   {
-    title: "현장",
-    address: "인천광역시 서해구 청라동 86-1번지",
-    naver: "https://naver.me/xSBYFSR0",
-    kakao: "https://map.kakao.com/?map_type=TYPE_MAP&q=%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EC%B2%AD%EB%9D%BC%EB%8F%99%2086-1",
+    title: "모델하우스(견본주택)",
     map: img("/resources/img/sub/contact_map_img_1.v4.jpg"),
-  },
-  {
-    title: "견본주택",
-    address: "인천광역시 서해구 청라동 87-1번지",
-    naver: "https://naver.me/xNpQLQ3L",
-    kakao: "https://map.kakao.com/?map_type=TYPE_MAP&q=%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EC%B2%AD%EB%9D%BC%EB%8F%99%2087-1",
-    map: img("/resources/img/sub/contact_map_img_1.v4.jpg"),
-  },
-  {
-    title: "홍보관",
-    address: "인천광역시 서해구 중봉대로 586번길 19, 홍익파크 1층 108·109호 (스타벅스 옆)",
-    naver: "https://naver.me/xwmqyGWk",
-    kakao: "https://map.kakao.com/?map_type=TYPE_MAP&q=%EC%9D%B8%EC%B2%9C%20%EC%84%9C%ED%95%B4%EA%B5%AC%20%EC%A4%91%EB%B4%89%EB%8C%80%EB%A1%9C586%EB%B2%88%EA%B8%B8%2019",
-    map: img("/resources/img/sub/contact_map_img_2.v4.jpg"),
   },
 ];
 
 export const LOCATION_BLOCKS = [
   ["서울-인천-경기를 잇는 쾌속교통망", "강남까지 바로 잇는 7호선 국제업무단지역(예정) · 개통 시기 미정, GTX-D·E (계획 단계 · 확정 아님), 청라하늘대교 개통, 수도권 제2순환도로 등"],
-  ["완성되고 있는 핵심 개발비전", "하나드림타운 ('26년 예정), 영상문화복합단지 ('31년 계획), 인천로봇랜드 (예정), 청라시티타워 (계획) 등"],
+  ["완성되고 있는 핵심 개발비전", "하나드림타운(2026년 5월 준공·10월 2일 개관), 영상문화복합단지 ('31년 계획), 인천로봇랜드 (예정), 청라시티타워 (계획) 등"],
   ["눈앞에 다가온 트렌디한 생활특권", "복합쇼핑몰+돔구장 형태의 스타필드 청라 ('28년 개장 예정), 서울아산청라병원 ('29년 예정), 코스트코 청라점 등"],
-  ["단지 앞 안전한 통학길", "초교 신설 (예정), 중교 신설 (계획), 도보거리 경연초·중교, 청라달튼외국인학교"],
+  ["단지 앞 안전한 통학길", "초교 신설 (예정), 중교 신설 (계획), 경연초·중교, 청라달튼외국인학교"],
 ];
 
 export const LOCATION_NOTES = [
@@ -112,14 +102,14 @@ export const LOCATION_NOTES = [
   "인천로봇랜드(28년 예정): 산업통상자원부고시 제2024-199호",
   "서울아산청라병원(29년 예정): 보도자료 2025.1.2",
   "돔구장&스타필드 청라(28년 개장 예정): 보도자료 2025.1.13",
-  "하나드림타운(26년 예정): 보도자료 2026.5.26",
+  "하나드림타운(2026년 5월 준공·10월 2일 개관): 인천광역시 보도자료 2026-10-02",
   "청라시티타워(계획): 보도자료 2024.12.26",
   "영상문화복합단지(31년 계획): 인천경제자유구역청 공고 제2022-176호",
   "I-CON City(계획): 보도자료 2026.01.21",
 ];
 
 export const PREMIUM = [
-  ["01", "총 2,911가구 푸르지오 브랜드타운", "최고 49층, 총 2,911가구(청라 피크원 푸르지오 포함 · 합산 규모, 단일 단지 아님)로 청라를 대표하는 대규모 브랜드타운", img("/resources/img/sub/premium_01_img_1.v4.jpg")],
+  ["01", "총 2,911세대·실 푸르지오 브랜드타운", "최고 49층, 총 2,911세대·실(청라 피크원 푸르지오 포함 · 합산 규모, 단일 단지 아님)로 청라를 대표하는 대규모 브랜드타운", img("/resources/img/sub/premium_01_img_1.v4.jpg")],
   ["02", "국제업무단지의 센트럴 라이프", "청라의 중심으로 완성되는 국제업무단지의 특별한 주거 가치", img("/resources/img/sub/premium_02_img_1.v4.jpg")],
   ["03", "오션 · 시티뷰 조망 특화", "오션 · 시티뷰를 동시에 누리는 2면 또는 3면 개방구조 (일부 세대)", img("/resources/img/sub/premium_03_img_1.v4.jpg")],
   ["04", "높은 희소가치", "2017년 이후 10년 만의 분양가상한제 공급 아파트. 500세대 이상 대단지 기준.", img("/resources/img/sub/premium_04_img_1.v4.jpg")],
