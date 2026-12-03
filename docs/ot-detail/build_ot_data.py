@@ -69,6 +69,16 @@ NOTES = [
 
 PLAN_NOTE = "평면 이미지는 견본주택 안내 화면을 촬영·보정한 참고용으로 실제와 다를 수 있으며, 공고문과 견본주택이 우선합니다."
 
+# 견본주택 유닛 연출 사진. 유닛이 설치된 4개 타입만 있다(나머지는 사진 없음).
+# 원본 사진이 없어 전단 v2(코워크 제작 PDF)에 들어간 사진을 추출해 쓴다. 파일: public/ot/photos/ot-{type}-{n}.webp
+PHOTOS = {
+    "105OB": ["주방·거실", "침실1", "드레스룸"],
+    "105OD": ["거실", "주방", "침실1"],
+    "121OA": ["주방·거실", "침실1", "드레스룸"],
+    "136OB": ["주방·거실", "거실", "침실1"],
+}
+PHOTO_NOTE = "견본주택 연출 사진으로 유상옵션과 연출용 가구·소품이 포함되어 있어 실제 시공과 다를 수 있습니다."
+
 
 def plan_sizes(plans_dir, t):
     from PIL import Image  # 평면 이미지 가로·세로(레이아웃 흔들림 방지용)
@@ -79,7 +89,18 @@ def plan_sizes(plans_dir, t):
     return out
 
 
+def photo_list(photos_dir, t):
+    from PIL import Image
+    out = []
+    for n, cap in enumerate(PHOTOS.get(t, []), 1):
+        f = f"ot-{t.lower()}-{n}.webp"
+        with Image.open(f"{photos_dir}/{f}") as im:
+            out.append({"f": f, "cap": cap, "w": im.size[0], "h": im.size[1]})
+    return out
+
+
 def main(src, dst, plans_dir):
+    photos_dir = plans_dir.rstrip("/").rsplit("/", 1)[0] + "/photos"
     rows = json.load(open(src, encoding="utf-8"))
     types = []
     total_units = 0
@@ -114,6 +135,7 @@ def main(src, dst, plans_dir):
             "area": area,
             "legend": LEGEND_OF[t],
             "plans": plan_sizes(plans_dir, t),
+            "photos": photo_list(photos_dir, t),
             "min": min(tots),
             "max": max(tots),
             "groups": groups,
@@ -126,6 +148,7 @@ def main(src, dst, plans_dir):
         "pay": PAY,
         "legends": LEGENDS,
         "planNote": PLAN_NOTE,
+        "photoNote": PHOTO_NOTE,
         "notes": NOTES,
         "types": types,
     }

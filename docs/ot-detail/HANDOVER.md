@@ -59,7 +59,7 @@
 - 데이터 재생성: `python3 -I docs/ot-detail/build_ot_data.py docs/ot-detail/ot_prices.json public/ot/ot-data.json public/ot/plans`
 - 옵션 검증: `python3 -I docs/ot-detail/verify_options.py` (OK 803 / FAIL 0)
 - 마운트: React 는 `src/components/ot-detail.tsx` 의 `<OtDetail headerSelector=… hero={…}/>`, 정적 HTML 은
-  `<div data-otd data-otd-base="/ot/" data-otd-header=".header" [data-otd-hero="off"]>` + `/ot/otd.css?v=2` + `/ot/otd.js?v=2`
+  `<div data-otd data-otd-base="/ot/" data-otd-header=".header" [data-otd-hero="off"]>` + `/ot/otd.css?v=3` + `/ot/otd.js?v=3`
 - 위젯은 전화번호를 다루지 않는다. 상담 버튼은 각 사이트의 기존 번호·tel 링크로 페이지가 직접 그린다.
 
 | # | 저장소 | 기준 | 페이지 | 메뉴·링크 | robots |
@@ -77,4 +77,16 @@
 - 4·5번은 `html, body { overflow-x: hidden }` 때문에 sticky 탭이 꺼져, 위젯이 있는 페이지에서만 `overflow-x: clip` 으로 보정(styles.css).
   `npm run build` 가 `scripts/fetch-plan-images.mjs` 로 public/plans 를 바꾸므로 커밋 전 되돌린다.
 - 6번 기존 표는 타입을 `1050A`(숫자 0)로, 위젯·분양광고는 `105OA`(영문 O)로 표기한다. 통일 여부는 PM 결정.
-- 남은 일: 갤러리(유닛 사진, 2단계) · 옵션 3건 원본 사진 대조(1771행 '+', 정수기 모델·색상 짝, 시스템청정환기 모델명) · 병합·배포 승인.
+- 남은 일: 옵션 3건 원본 사진 대조(1771행 '+', 정수기 모델·색상 짝, 시스템청정환기 모델명) · 병합·배포 승인.
+
+## 8. 갤러리·전단 v3 (2026-12-03, 같은 브랜치)
+- 원본 사진은 없다. 견본주택 유닛 사진은 코워크가 만든 전단 v2 PDF 에 들어간 사진(2000px)을 추출해 쓴다.
+  유닛이 설치된 4개 타입(105OB·105OD·121OA·136OB)만 3장씩, 나머지 타입은 갤러리를 그리지 않는다.
+  사진 목록·캡션은 `build_ot_data.py` 의 PHOTOS, 파일은 `public/ot/photos/ot-{type}-{n}.webp`(웹) /
+  `docs/ot-detail/flyer/assets/photos/*.jpg`(전단, PDF 용량 때문에 JPEG). 영상 캡처가 필요하면 같은 이름으로 바꿔 넣고 데이터를 재생성.
+- 위젯: 타입 카드 전용면적을 소수 둘째 자리 절사로 통일(105.9997 → 105.99, 전단과 동일). 상세 면적표는 소수 넷째 자리 그대로.
+  평면 아래 '견본주택 {타입} 유닛' 사진 3장(누르면 확대), 연출 사진 유의문구 포함. 캐시 무효화를 위해 `?v=3`.
+- 전단 v3(A4 8쪽): `node docs/ot-detail/flyer/make_flyer.cjs --fonts <Pretendard woff2 폴더> --out <파일.pdf> [--staff-org … --staff-name … --staff-title …]`
+  숫자는 ot-data.json 에서만 가져온다. 담당자 이름은 저장소에 넣지 않고 실행 인자로만 넘긴다(없으면 담당 표기 없이 생성).
+  v2 대비: 평 표기 삭제(㎡만), 법인 청약은 은행 지점 방문만 가능(공고 1385행) 추가, '시행 ㈜청라스마트시티 · 시공 대우건설' 추가,
+  출처 문구 '오피스텔 분양광고(2026.11.20) 기준, 세부 내용은 공고문 우선'. 견본주택 오픈 12.4(금)은 공고문에 없는 일정이라 PM 확인 대상.
