@@ -147,3 +147,8 @@
   - 빌트인 정수기: 공고 39쪽 표가 CP-AAS100BDS=화이트, CP-AAS100BW=실버로 같은 줄에 적혀 있다. 데이터와 같다(수정 없음).
   - 시스템청정환기: 공고 39쪽 표의 모델명 칸이 비어 있다. 데이터도 제조사(삼성전자)만 적는다(수정 없음).
   - 그 밖의 옵션 설명 문장도 공고 표와 전수 대조했다(조명·발코니·주방·냉장고장은 줄바꿈 때문에 이미지로 확인). 차이는 현관중문 1건뿐.
+- 현관중문 수정 운영 배포(같은 날, 데이터 `ot-options.json` 만 바뀜. 되돌릴 곳은 위 표의 배포 ID):
+  staff dpl_Dc14UFZMP1PDVdESxvnwpHJPhmjS · prugio-cheongna dpl_TvnopE4xh12pwSTvXGDBK8qKdsmS · prugio-site dpl_DXLuvb6pYnUo8sbnEj8q7h29kZom ·
+  arkone-prugio dpl_2Ta9JmQGUuk7TH94QkUvvt3Wv5b8 · cheongna-arkone-prugio dpl_EdELTU884tuVYKbqLKLE1HUEncxm · main dpl_CjHb1VJDbc3ibi9cZfHe5DZtabwD.
+  7개 도메인 상세 페이지에서 121OB 탭 '원슬라이딩 자동중문 + 시트판넬', 105OA 탭 '3연동 자동중문' 표시·오류 0 확인.
+  이 HANDOVER 기록 커밋은 문서만 바뀌어 재배포하지 않았다.
