@@ -168,7 +168,7 @@ function page(t) {
       <section class="card sch">
         <h2 class="ttl">청약·계약 일정</h2>
         <ol class="sch__list">
-          <li><span class="k">견본주택 오픈</span><div><p class="d">12.4(금) <i>예정</i></p>${visit}</div></li>
+          <li><span class="k">견본주택 오픈</span><div><p class="d">12.4(금)</p>${visit}</div></li>
           <li><span class="k">청약 신청</span><div><p class="d">12.7(월) <i>09:00~17:30</i></p><p class="s">청약Home 인터넷 청약 (PC·스마트폰)</p><p class="s s--em">법인은 은행 지점 방문 청약만 가능</p></div></li>
           <li><span class="k">당첨자 발표</span><div><p class="d">12.11(금) <i>16:00 이후</i></p><p class="s">청약Home 개별 조회</p></div></li>
           <li><span class="k">계약 체결</span><div><p class="d">12.12(토)~13(일) <i>10:00~16:00</i></p><p class="s">분양사업장 방문 계약</p></div></li>
