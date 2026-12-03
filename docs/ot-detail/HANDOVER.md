@@ -53,3 +53,28 @@
 - 금지 표현: 확정수익·무조건 상승·대박·급매·보장·원금 보장 등
 - arkone-cheongna-staff: `AGENTS.md` 규칙(`public/__grok/`, `server/` 유지 등), `npm run build`·`npm run typecheck` 통과
 - 출처 표기: "오피스텔 분양광고(2026.11.20) 기준, 세부 내용은 공고문 우선"
+
+## 7. 적용 현황 (2026-12-03, 브랜치 `claude/modest-thompson-krux9v`, 모두 main 미병합·운영 미배포)
+공통 위젯: `public/ot/`(otd.js·otd.css·ot-data.json·ot-options.json·plans/*.webp 16장). 이 저장소가 원본이며 다른 저장소에는 같은 파일을 복사한다.
+- 데이터 재생성: `python3 -I docs/ot-detail/build_ot_data.py docs/ot-detail/ot_prices.json public/ot/ot-data.json public/ot/plans`
+- 옵션 검증: `python3 -I docs/ot-detail/verify_options.py` (OK 803 / FAIL 0)
+- 마운트: React 는 `src/components/ot-detail.tsx` 의 `<OtDetail headerSelector=… hero={…}/>`, 정적 HTML 은
+  `<div data-otd data-otd-base="/ot/" data-otd-header=".header" [data-otd-hero="off"]>` + `/ot/otd.css?v=2` + `/ot/otd.js?v=2`
+- 위젯은 전화번호를 다루지 않는다. 상담 버튼은 각 사이트의 기존 번호·tel 링크로 페이지가 직접 그린다.
+
+| # | 저장소 | 기준 | 페이지 | 메뉴·링크 | robots |
+|---|---|---|---|---|---|
+| 1 | arkone-cheongna-staff | prod e311ab2 병합 | `/officetel` 신규 | 청약안내 하위 '오피스텔 공급금액·평면·옵션' | pageHead 기본(noindex) |
+| 2 | prugio-cheongna | prod 6f83d4f | `/officetel` 신규 | 같은 하위 메뉴 | 기본(noindex) |
+| 3 | prugio-site | prod 946d7bb | `/officetel` 신규 | 같은 하위 메뉴 | 기본(noindex) |
+| 4·5 | arkone-prugio | feat/meta-pixel-20261201 | 기존 `/pages/officetel` 안내 아래 위젯(hero 숨김) | 오피스텔 상위(공식 팝업 유지) 하위 '공급금액·평면·옵션' | 기존 그대로 |
+| 6 | cheongna-prugio-b-restore | seo/v112-a2 | 기존 `/officetel` 에 '05 / SCHEDULE · PRICE · PLAN' 띠 | 기존 그대로 | 기존 그대로(색인) |
+| 7 | cheongna-arkone-prugio-main | seo/v112-a1 | `/officetel` 신규(officetel.html) | units 의 오피스텔 타입 안내 다음 바로가기 1줄 | noindex,follow, sitemap 미변경 |
+
+주의
+- 6번은 `public/` 이 운영 결과물(vercel buildCommand 생략, git 배포 꺼짐). `node src/build.mjs`·`npm test` 를 돌리면 public 이 옛 src 로 덮이거나
+  상담 접수 API 를 호출하므로 실행하지 않는다. 정적 서버로 public 만 띄워 확인.
+- 4·5번은 `html, body { overflow-x: hidden }` 때문에 sticky 탭이 꺼져, 위젯이 있는 페이지에서만 `overflow-x: clip` 으로 보정(styles.css).
+  `npm run build` 가 `scripts/fetch-plan-images.mjs` 로 public/plans 를 바꾸므로 커밋 전 되돌린다.
+- 6번 기존 표는 타입을 `1050A`(숫자 0)로, 위젯·분양광고는 `105OA`(영문 O)로 표기한다. 통일 여부는 PM 결정.
+- 남은 일: 갤러리(유닛 사진, 2단계) · 옵션 3건 원본 사진 대조(1771행 '+', 정수기 모델·색상 짝, 시스템청정환기 모델명) · 병합·배포 승인.
