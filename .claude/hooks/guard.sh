@@ -1,6 +1,7 @@
 #!/bin/sh
-# 컨펌 가드 v2 (2026-12-04) — v1 + Vercel 운영 배포 감지 보강
-#   (MCP create_deployment target=production, CLI --target production·rollback)
+# 컨펌 가드 v3 (2026-12-04) — v1 + Vercel 운영 배포 감지 보강
+#   v2: MCP create_deployment target=production, CLI --target production·rollback
+#   v3: GitHub PR 병합(gh api …/pulls/N/merge, …/merges, MCP merge_pull_request)
 # 운영 배포, 삭제, 메일·문자 발송, 광고·프로모션 집행, 결제·유료 생성 직전에
 # 사용자 확인 창을 띄운다. DB 초기화·테이블 삭제는 막는다.
 input=$(cat)
@@ -16,7 +17,7 @@ case "$tool" in
   Bash)
     has 'supabase[[:space:]]+db[[:space:]]+reset|drop[[:space:]]+(table|database|schema)|truncate[[:space:]]+table' \
       && emit deny "DB 초기화·테이블 삭제는 막혀 있습니다. 사용자에게 보고하고 지시를 받으십시오."
-    has 'vercel[^|;&]*(--prod|--target[=[:space:]]+production|[[:space:]]promote|[[:space:]]rollback|[[:space:]]alias)|git[[:space:]]+push[^|;&]*(main|master)|gh[[:space:]]+pr[[:space:]]+merge|wrangler[[:space:]]+(deploy|publish)|supabase[[:space:]]+(db[[:space:]]+push|functions[[:space:]]+deploy)' \
+    has 'vercel[^|;&]*(--prod|--target[=[:space:]]+production|[[:space:]]promote|[[:space:]]rollback|[[:space:]]alias)|git[[:space:]]+push[^|;&]*(main|master)|gh[[:space:]]+pr[[:space:]]+merge|gh[[:space:]]+api[^|;&]*(pulls/[0-9]+/merge|/merges)|wrangler[[:space:]]+(deploy|publish)|supabase[[:space:]]+(db[[:space:]]+push|functions[[:space:]]+deploy)' \
       && emit ask "운영 배포입니다. 사용자 컨펌이 필요합니다."
     has 'rm[[:space:]]+-[a-zA-Z]*[rf]|git[[:space:]]+(reset[[:space:]]+--hard|clean[[:space:]]+-[a-z]*f|branch[[:space:]]+-D)|push[^|;&]*--force|vercel[[:space:]]+(rm|remove)|delete[[:space:]]+from' \
       && emit ask "삭제 작업입니다. 사용자 컨펌이 필요합니다."
@@ -36,7 +37,7 @@ case "$tool" in
       has '"target"[[:space:]]*:[[:space:]]*"production"' \
         && emit ask "운영 배포(Vercel production)입니다. 사용자 컨펌이 필요합니다."
     fi
-    name '__(request_promote|request_rollback|assign_alias|deploy_edge_function|apply_migration|merge_branch|deploy_project|deploy_website|publish_website)$' \
+    name '__(request_promote|request_rollback|assign_alias|deploy_edge_function|apply_migration|merge_branch|merge_pull_request|deploy_project|deploy_website|publish_website)$' \
       && emit ask "운영 반영입니다. 사용자 컨펌이 필요합니다."
     name '__(delete_|trash_)|__(pause_project|reset_branch)$' \
       && emit ask "삭제·중지 작업입니다. 사용자 컨펌이 필요합니다."
