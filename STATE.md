@@ -7,7 +7,7 @@
 |---|---|
 | 담당 도메인 | www.아크원푸르지오청라.site (`www.xn--oi2b90bg5twzasy72k38fc1ipxj.site`). www 없는 주소는 www로 308 이동. CLAUDE.md 「사이트 구분」의 직원 사이트 3곳 중 1곳이므로 사용자가 지시할 때만 작업한다. Vercel 프로젝트 `arkone-cheongna-staff` (`prj_0L5VgLNeZviO14d0S2iWCOLSxGVK`, 팀 `team_gdpDciqMqKDlggM0z5Skpp8M`) |
 | 이 사이트 상담번호 | `src/data/content.ts`의 현재 값을 유지한다. 아래 기준표의 대표번호 줄(1833-3872)은 이 사이트 화면에 적용하지 않는다 |
-| 운영 브랜치 | 고정된 운영 브랜치가 없다. 작업 브랜치 커밋을 Vercel production으로 직접 배포한다(git 자동 배포 꺼짐). main(`5d8ce47`)은 운영보다 116커밋 뒤라 main 병합·main 배포를 하지 않는다. 최근 운영 배포 브랜치: `claude/ecstatic-tesla-n0rc8w` |
+| 운영 브랜치 | 고정된 운영 브랜치가 없다. 작업 브랜치 커밋을 Vercel production으로 직접 배포한다. git 자동 배포는 꺼져 있다(12/4 브랜치 push 뒤 새 배포가 생기지 않음을 확인). main은 12/4 사용자 병합승인으로 운영 커밋 계열(`25b65b9` + 문서·규칙 파일)까지 앞당겼다. main 병합은 운영 배포가 아니며, 운영 배포는 배포할 커밋을 지정해 따로 한다. 최근 운영 배포 브랜치: `claude/ecstatic-tesla-n0rc8w` |
 | 현재 운영 배포 | `dpl_2mLxbG12EY2LGAg8aAmyHEPQNpGb` / 커밋 `25b65b9` (`claude/ecstatic-tesla-n0rc8w`), 2026-12-03 17:46 KST, READY |
 | 롤백 지점 | 다음 운영 반영 때 되돌릴 곳: 현재 운영 `dpl_2mLxbG12EY2LGAg8aAmyHEPQNpGb` (`25b65b9`). 그 직전 운영: `dpl_B8EUbhxsjWknMeXezcXqCo6Z5zN2` (`6fc3562`) |
 | 배포 전 확인 | 배포할 커밋이 현재 운영 커밋의 후손인지 `git merge-base --is-ancestor <운영커밋> <배포커밋>`으로 확인한 뒤, 사용자 「배포승인」을 받아 진행한다 |
@@ -45,7 +45,7 @@
 ## 진행 상태
 | 구분 | 내용 |
 |---|---|
-| 완료 | 12/4 Claude Code 적용 묶음 v1 반영(CLAUDE.md·STATE.md·확인 가드), 브랜치 `claude/confident-babbage-jh353l`. 사이트 화면·문구 변경 없음. 운영 미반영 |
+| 완료 | 12/4 Claude Code 적용 묶음 v1 반영(CLAUDE.md·STATE.md·확인 가드), 브랜치 `claude/confident-babbage-jh353l` → main 병합(사용자 병합승인, 되돌림 없는 앞당김). 사이트 화면·문구 변경 없음. 운영 미반영 |
 | 진행 중 | |
 | 보류 (사유) | |
-| 다음 작업 | 새 Claude Code 세션에서 가드 확인 창이 실제로 뜨는지 확인 |
+| 다음 작업 | 맥에서 Claude Code를 쓸 때: 로컬 저장소를 최신 main으로 받고, `~/.claude/CLAUDE.md`(개인 전역 규칙) 유무 확인 |
