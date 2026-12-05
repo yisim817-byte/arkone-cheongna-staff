@@ -9,8 +9,10 @@ import { PhoneRegisterPanel } from "@/components/prereg-phone";
 
 export const Route = createFileRoute("/register")({
   // 작업지시서 13: 옛 방문예약 링크(/register?visit=1#visit)는 방문예약 전용 페이지로 보낸다.
-  beforeLoad: () => {
-    throw redirect({ to: "/visit", replace: true });
+  // ARK-1205-WEB-01: 사전고객등록 재개 — ?visit=1 옛 링크만 /visit 로 보낸다(작업지시서 25 이전 방식).
+  beforeLoad: ({ location }) => {
+    const search = location.search as Record<string, unknown>;
+    if (search && String(search.visit ?? "") === "1") throw redirect({ to: "/visit", replace: true });
   },
   head: () => pageHead(REGISTER_LABEL),
   component: Page,
