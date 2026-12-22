@@ -35,10 +35,10 @@ const STATUS: Record<string, string> = {
 const PRODUCTS = [
   { value: "apt", label: "아파트" },
   { value: "officetel", label: "오피스텔" },
-  { value: "commercial", label: "상가" },
+  { value: "commercial", label: "상업시설" },
 ] as const;
 type Product = (typeof PRODUCTS)[number]["value"];
-const PRODUCT_LABEL: Record<Product, string> = { apt: "아파트", officetel: "오피스텔", commercial: "상가" };
+const PRODUCT_LABEL: Record<Product, string> = { apt: "아파트", officetel: "오피스텔", commercial: "상업시설" };
 
 function isProduct(value: string | null): value is Product {
   return value === "apt" || value === "officetel" || value === "commercial";
@@ -125,7 +125,7 @@ function Page() {
             ) : done ? (
               <div className="reg reg__done" role="status">
                 <p>청라 아크원 푸르지오</p>
-                <h2 className="ak-h2">{done.duplicate ? "이미 등록된 번호" : "사전등록 완료되었습니다."}</h2>
+                <h2 className="ak-h2">{done.duplicate ? "이미 등록된 번호" : done.product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</h2>
                 <p>등록 상품 {PRODUCT_LABEL[done.product]}</p>
                 <p>접수번호 <strong>{done.receiptNo}</strong></p>
                 <p>{STATUS[done.notifyStatus] ?? STATUS.pending}</p>
@@ -133,7 +133,7 @@ function Page() {
                 {done.product === "apt" ? (
                   <p>STEP 2 청약 진행 (입주자모집공고 기준)</p>
                 ) : done.product === "commercial" ? (
-                  <p>선택하신 상가 상품으로 담당자가 안내드립니다.</p>
+                  <p>선택하신 상업시설 상품으로 담당자가 안내드립니다.</p>
                 ) : (
                   <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>
                 )}
