@@ -112,9 +112,10 @@ function Page() {
           <aside className="register-layout__summary" aria-label="이벤트 및 일정 안내">
             <p className="prereg-deadline" style={{ color: "#a8834a", fontWeight: 700, letterSpacing: "-0.01em" }}>상가·오피스텔 상시 접수</p>
             <div className="register-layout__schedule">
-              <h2>모집 일정</h2>
+              <h2>지금 계약 가능</h2>
               <p>입주자모집공고 게시 2026.10.22(목) · 견본주택 별도 공지 시까지 운영 · 세부 일정 문의 {PROJECT_PHONE_DISPLAY}</p>
-              <p>특별공급 11.02(월) · 1순위 11.03(화) · 2순위 11.04(수) · 당첨자 발표 11.10(화) · 계약 11.22(일)~11.24(화)</p>
+              <p>아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포</p>
+              <p>계약 가능한 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
             </div>
           </aside>
 
