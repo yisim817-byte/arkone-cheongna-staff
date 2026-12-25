@@ -16,7 +16,7 @@ export const Route = createRootRoute({
       { name: "google", content: "notranslate" },
       { title: "청라 아크원 푸르지오" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#ffffff" },
+      { name: "theme-color", content: "#F3EDE0" },
       { name: "google-site-verification", content: "VyWMGzSGyRh9Cc4HnybaKVy8wEM2L9StUzVoTF50HIs" },
       { name: "naver-site-verification", content: "03eef16ed85c8f53f5f8ef12729db7ea9a0576ab" },
     ],
