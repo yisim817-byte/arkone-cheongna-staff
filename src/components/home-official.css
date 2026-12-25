@@ -19,7 +19,7 @@
 .rd-skip{position:fixed;z-index:1000;top:-100px;left:16px;background:white;padding:12px}
 .rd-skip:focus{top:8px}
 .rd-header{height:88px;padding:0 4.2%;display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:0;z-index:50;background:#103a32;color:#fff;border-bottom:1px solid #ffffff26}
-.rd-logo{line-height:1.25;display:flex;flex-direction:column;gap:5px;flex-shrink:0}
+.rd-logo{line-height:1.25;display:flex;flex-direction:column;justify-content:center;min-height:44px;gap:5px;flex-shrink:0}
 .rd-logo>span{font-family:Georgia,serif;letter-spacing:.16em;font-size:24px}
 .rd-logo small{font-size:11px;font-weight:400;letter-spacing:.03em}
 .rd-nav{display:flex;gap:28px;font-size:13px}

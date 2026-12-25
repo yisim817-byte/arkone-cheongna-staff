@@ -291,7 +291,7 @@ html.lv1-js .lv1.lv1.lv1.lv1 .lv1-kb.lv1-in img{transform:scale(1)}
 @media (max-width:860px){
 .lv1.lv1.lv1.lv1 .lv1-b103 .lv1-grid,.lv1.lv1.lv1.lv1 .lv1-cp .lv1-grid,.lv1.lv1.lv1.lv1 .lv1-vt .lv1-grid{grid-template-columns:1fr}
 .lv1.lv1.lv1.lv1 .lv1-b103 .lv1-pic{aspect-ratio:4/3}
-.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:12px;top:-30px;width:108px;height:108px;font-size:13px}
+.lv1.lv1.lv1.lv1 .lv1-b103 .lv1-badge{right:12px;top:12px;width:108px;height:108px;font-size:13px}
 .lv1.lv1.lv1.lv1 .lv1-panel{grid-template-columns:1fr}
 .lv1.lv1.lv1.lv1 .lv1-panel .lv1-plan{border-right:0;border-bottom:1px solid var(--line);min-height:0;padding:20px}
 .lv1.lv1.lv1.lv1 .lv1-pts{grid-template-columns:1fr}
