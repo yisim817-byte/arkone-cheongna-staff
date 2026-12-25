@@ -6034,3 +6034,5 @@ body.prereg-lock { overflow: hidden; }
 
 /* ARK-1222-WEBFIX D2: 히어로 SCROLL 라벨 10px → 11px */
 .om .om-hero__scroll_label, .om--stage .om-hero__scroll_label { font-size: 11px; }
+/* 비교표: 휴대폰에서도 옆으로 밀지 않고 두 상품이 한 화면에 */
+@media (max-width:767px){.cmp-scroll{overflow:visible!important}.cmp-scroll .ak-tbl{min-width:0!important;width:100%!important;table-layout:fixed}.cmp-scroll .ak-tbl :is(th,td){white-space:normal!important;min-width:0!important;width:auto!important;padding:10px 6px 10px 0!important;font-size:13px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;position:static!important}.cmp-scroll .ak-tbl th:first-child{width:23%!important}}

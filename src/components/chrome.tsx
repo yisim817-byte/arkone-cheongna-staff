@@ -79,9 +79,6 @@ export function Header() {
                 </div>
               );
             })}
-            <Link to="/officetel" onClick={() => setOpen(false)}>
-              오피스텔 공급금액·평면
-            </Link>
             <Link to="/commercial" className="ak-hd__commercial" onClick={() => setOpen(false)}>
               근린생활시설 점포·분양가
             </Link>

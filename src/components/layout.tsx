@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Footer } from "@/components/chrome";
-import { Header, MobileBar } from "@/ark1225/frame";
+import { PhaseBand } from "@/components/phase-band";
+import { Footer, Header, MobileBar } from "@/components/chrome";
 import { SoonPopups } from "@/components/soon-popups";
 import { SEO_FAQS, SEO_ORIGIN, SEO_PAGES } from "@/data/seo";
 import { IMAGE_SIZES } from "@/data/image-sizes";
 import { PREREG_ONLINE } from "@/data/prereg-mode";
 
+import { LANDING_V1_HOME } from "@/components/landing-v1";
 // 헤더·푸터·상세 페이지 머리·「한눈에 보기」는 chrome.tsx 로 옮겼다. 기존 import 경로는 그대로 쓸 수 있다.
 export { Footer, PageFaq, QuickAnswer, SubHero } from "@/components/chrome";
 
@@ -48,9 +49,10 @@ export function Photo({
 export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-paper text-ink">
-      {/* ARK-1225-STAFF3: 알림 1줄 → 헤더 → 본문. 예전 단계 띠(phase-band)는 두고 연결만 끊었다. */}
+      {/* 작업지시서 13: 아크원푸르지오.site(A)와 같은 순서 — 헤더 → 단계 띠 → 본문. 홈 헤더는 불투명(검정)이고 히어로는 띠 아래에서 시작한다(styles.css 끝 WO13 블록) */}
       <Header />
-      <div className="ax-main">{children}</div>
+      <PhaseBand />
+      {children}
       <Footer />
       <MobileBar />
       <SoonPopups />
@@ -110,7 +112,7 @@ export function pageHead(title: string, path?: string) {
             { property: "og:url", content: url },
             { property: "og:type", content: "website" },
             { property: "og:locale", content: "ko_KR" },
-            { property: "og:image", content: `${SEO_ORIGIN}/ark1225/og.jpg` },
+            { property: "og:image", content: `${SEO_ORIGIN}/og.jpg` },
             { property: "og:image:width", content: "1200" },
             { property: "og:image:height", content: "630" },
           ]
@@ -121,7 +123,7 @@ export function pageHead(title: string, path?: string) {
       seo && url && path
         ? [
             { type: "application/ld+json", children: JSON.stringify(pageJsonLd(full, seo.answer, url, path, seo.crumb)) },
-            ...(SEO_FAQS[path]?.length
+            ...(SEO_FAQS[path]?.length && !(path === "/" && LANDING_V1_HOME)
               ? [{ type: "application/ld+json", children: JSON.stringify(faqJsonLd(SEO_FAQS[path])) }]
               : []),
           ]
