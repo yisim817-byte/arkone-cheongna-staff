@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { Fc, ReserveNotice } from "@/ark1226/ui";
+import { PRODUCTS } from "@/ark1226/state";
 import { Shell, SubHero, pageHead } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { VISIT_ONLINE } from "@/data/prereg-mode";
 import { loadVisitConfig, VISIT_SLOT_LABEL, type VisitOption } from "@/lib/visit-config";
 
-// 작업지시서 13: 모델하우스 방문예약 전용 페이지. 사전고객등록과 별개로 /api/visit 에 접수한다.
+// 작업지시서 13: 모델하우스 방문예약 전용 페이지. 관심고객등록과 별개로 /api/visit 에 접수한다.
 // 날짜는 arkone-visit-config 가 주는 목록만. 설정이 꺼졌거나 함수가 실패하면 날짜·시간대를 숨기고 전화 확인으로 안내한다.
 const TITLE = "모델하우스 방문예약";
 const CONSENT_VERSION = "visit-2026-10-22-v1";
@@ -33,9 +35,9 @@ function PhoneVisit() {
       <main className="ak-wrap ak-page">
         <p className="ak-lead">견본주택 방문예약은 전화로만 받습니다.</p>
         <p>
-          <a className="ak-btn ak-btn--primary visit-phone__cta" href={PROJECT_PHONE_TEL}>전화로 방문예약 {PROJECT_PHONE_DISPLAY}</a>
+          <a className="ak-btn ak-btn--primary visit-phone__cta" href={PROJECT_PHONE_TEL}>전화 예약 {PROJECT_PHONE_DISPLAY}</a>
         </p>
-        <p>전화로 방문고객등록 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
+        <p>전화 예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
         <p>견본주택 위치는 오시는길 약도를 참고해 주세요</p>
       </main>
     </Shell>
@@ -108,7 +110,9 @@ function VisitForm() {
     <Shell>
       <SubHero en="VISIT" title={TITLE} crumbs={TITLE} />
       <main className="ak-wrap ak-page">
+        <ReserveNotice />
         <div className="vr max-w-lg">
+          <p className="fc-status">{PRODUCTS} <Fc /></p>
           <p className="vr__desc">방문 희망 날짜를 남겨 주시면, 담당자가 확인 후 방문 시간을 전화로 안내해 드립니다.</p>
           <p className="vr__loc">견본주택 위치 · 오시는길 약도 참고 · 별도 공지 시까지 운영</p>
           {done ? (
@@ -118,7 +122,7 @@ function VisitForm() {
                 {`방문예약 신청이 접수되었습니다.${done.dateLabel ? ` ${done.dateLabel}` : ""}${done.dateLabel && done.slotLabel ? ` ${done.slotLabel}` : ""} · 담당자가 확인 후 전화로 방문 시간을 안내해 드립니다.`}
               </p>
               <p className="vr__receipt">접수번호 <strong>{done.receiptNo}</strong></p>
-              <Link to="/register" className="vr__submit">사전고객등록도 하기</Link>
+              <Link to="/register" className="vr__submit">관심고객등록</Link>
             </div>
           ) : (
             <form className="vr__form" onSubmit={onSubmit} noValidate>
@@ -172,19 +176,19 @@ function VisitForm() {
               <label className="vr__consent">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                 <span>
-                  <b>[필수] 개인정보 수집·이용에 동의합니다.</b><span className="mt-1 block font-medium">개인정보 수집·이용 안내</span><span className="mt-1 block text-[13px] leading-5">청라 아크원 푸르지오 분양 상담 담당은 견본주택 방문예약 접수 및 안내를 위하여 다음과 같이 개인정보를 수집·이용합니다.</span><span className="mt-1 block text-[13px] leading-5">1. 개인정보 수집·이용 주체 : 청라 아크원 푸르지오 분양 상담 담당(문의 {PROJECT_PHONE_DISPLAY})</span><span className="mt-1 block text-[13px] leading-5">2. 개인정보 수집·이용 항목 : 이름, 휴대폰번호, 방문 희망일·시간대, 관심 상품 / (자동 수집) 서비스 이용 기록, 접속 로그, 쿠키, 접속 IP 정보, 불량이용 기록, 기기정보</span><span className="mt-1 block text-[13px] leading-5">3. 개인정보 수집·이용 목적 : 견본주택 방문 일정 안내, 청라 아크원 푸르지오 분양정보 제공 및 마케팅 활용(마케팅 활용은 광고성 정보 수신에 동의한 경우에 한함)</span><span className="mt-1 block text-[13px] leading-5">4. 개인정보 보유·이용 기간 : 사전고객등록과 같은 기간(분양 종료 시 파기)이며, 동의 철회 또는 이용 목적 달성 시에도 지체 없이 파기합니다.</span><span className="mt-1 block text-[13px] leading-5">5. 개인정보 처리 위탁 및 제공 : 등록 사실을 이 사이트 담당자에게 알리는 경우 외에는 제3자에게 제공하지 않습니다.</span><span className="mt-1 block text-[13px] leading-5">6. 동의 거부 권리 : 고객님께서는 개인정보 수집·이용 동의를 거부하실 수 있으며, 거부하실 경우 방문예약 신청이 제한됩니다. 전화 예약({PROJECT_PHONE_DISPLAY})은 동의 없이 이용하실 수 있습니다.</span> <Link to="/privacy" className="underline">처리방침</Link>
+                  <b>[필수] 개인정보 수집·이용에 동의합니다.</b><span className="mt-1 block font-medium">개인정보 수집·이용 안내</span><span className="mt-1 block text-[13px] leading-5">청라 아크원 푸르지오 분양 상담 담당은 견본주택 방문예약 접수 및 안내를 위하여 다음과 같이 개인정보를 수집·이용합니다.</span><span className="mt-1 block text-[13px] leading-5">1. 개인정보 수집·이용 주체 : 청라 아크원 푸르지오 분양 상담 담당(문의 {PROJECT_PHONE_DISPLAY})</span><span className="mt-1 block text-[13px] leading-5">2. 개인정보 수집·이용 항목 : 이름, 휴대폰번호, 방문 희망일·시간대, 관심 상품 / (자동 수집) 서비스 이용 기록, 접속 로그, 쿠키, 접속 IP 정보, 불량이용 기록, 기기정보</span><span className="mt-1 block text-[13px] leading-5">3. 개인정보 수집·이용 목적 : 견본주택 방문 일정 안내, 청라 아크원 푸르지오 분양정보 제공 및 마케팅 활용(마케팅 활용은 광고성 정보 수신에 동의한 경우에 한함)</span><span className="mt-1 block text-[13px] leading-5">4. 개인정보 보유·이용 기간 : 관심고객등록과 같은 기간(분양 종료 시 파기)이며, 동의 철회 또는 이용 목적 달성 시에도 지체 없이 파기합니다.</span><span className="mt-1 block text-[13px] leading-5">5. 개인정보 처리 위탁 및 제공 : 등록 사실을 이 사이트 담당자에게 알리는 경우 외에는 제3자에게 제공하지 않습니다.</span><span className="mt-1 block text-[13px] leading-5">6. 동의 거부 권리 : 고객님께서는 개인정보 수집·이용 동의를 거부하실 수 있으며, 거부하실 경우 방문예약 신청이 제한됩니다. 전화 예약({PROJECT_PHONE_DISPLAY})은 동의 없이 이용하실 수 있습니다.</span> <Link to="/privacy" className="underline">처리방침</Link>
                 </span>
               </label>
               {error ? <p className="vr__error" role="alert">{error}</p> : null}
-              <button type="submit" disabled={pending} className="vr__submit">{pending ? "접수 중" : "방문예약 신청"}</button>
+              <button type="submit" disabled={pending} className="vr__submit">{pending ? "접수 중" : "방문예약"}</button>
             </form>
           )}
           <div className="vr__notes">
             <p>※ 방문 시간은 담당자가 전화로 안내합니다.</p>
             <p>※ 방문예약은 청약 신청이 아니며, 청약 자격·순위와 관계없습니다.</p>
             <p>
-              ※ 방문예약은 사전고객등록과 별개입니다.{" "}
-              <Link to="/register" className="vr__link">사전고객등록 하기</Link>
+              ※ 방문예약은 관심고객등록과 별개입니다.{" "}
+              <Link to="/register" className="vr__link">관심고객등록</Link>
             </p>
           </div>
         </div>

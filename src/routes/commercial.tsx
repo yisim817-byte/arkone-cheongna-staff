@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell, SubHero, pageHead } from "@/components/layout";
 import { CMD_CSS, CmDetail } from "@/components/cm-detail";
+import { Fc } from "@/ark1226/ui";
+import { RESERVE } from "@/ark1226/state";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 
 // 상업시설(근린생활시설) 상세: 아크원(M5)·피크원(B1) 96개 점포 배치·면적·분양가. 면적·가격표(2026.12.02) 기준.
@@ -20,14 +22,10 @@ function Page() {
       <CmDetail headerSelector=".ak-hd" />
       <section className="otd-cta-host" aria-label="상담 안내">
         <div className="otd-cta">
-          <p className="otd-cta__t">점포별 분양가·업종 구성은 상담으로 확인하세요.</p>
+          <p className="otd-cta__t"><span className="fc-status">상업시설 <Fc /></span> · 총 96개 점포<br />{RESERVE}.<br />점포별 분양가·업종 구성은 상담으로 확인하세요.</p>
           <div className="otd-cta__btns">
-            <a className="ak-btn ak-btn--primary" href={PROJECT_PHONE_TEL}>
-              전화 상담 {PROJECT_PHONE_DISPLAY}
-            </a>
-            <a className="ak-btn ak-btn--line" href="/register?product=commercial">
-              상가 관심고객 등록
-            </a>
+            <a className="ak-btn ak-btn--primary" href="/visit">방문예약</a>
+            <a className="ak-btn ak-btn--line" href={PROJECT_PHONE_TEL}>전화 상담 {PROJECT_PHONE_DISPLAY}</a>
           </div>
         </div>
       </section>

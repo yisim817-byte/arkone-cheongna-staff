@@ -1,6 +1,8 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
+import { Fc } from "@/ark1226/ui";
+import { GUIDE_LINE, RESERVE } from "@/ark1226/state";
 import { Shell, pageHead } from "@/components/layout";
 import { REGISTER_LABEL } from "@/data/labels";
 import { submitLead } from "@/lib/leads.functions";
@@ -9,7 +11,7 @@ import { PhoneRegisterPanel } from "@/components/prereg-phone";
 
 export const Route = createFileRoute("/register")({
   // 작업지시서 13: 옛 방문예약 링크(/register?visit=1#visit)는 방문예약 전용 페이지로 보낸다.
-  // ARK-1205-WEB-01: 사전고객등록 재개 — ?visit=1 옛 링크만 /visit 로 보낸다(작업지시서 25 이전 방식).
+  // ARK-1205-WEB-01: 관심고객등록 재개 — ?visit=1 옛 링크만 /visit 로 보낸다(작업지시서 25 이전 방식).
   beforeLoad: ({ location }) => {
     const search = location.search as Record<string, unknown>;
     if (search && String(search.visit ?? "") === "1") throw redirect({ to: "/visit", replace: true });
@@ -110,12 +112,13 @@ function Page() {
       <main className="ak-wrap ak-page">
         <section className="register-layout">
           <aside className="register-layout__summary" aria-label="이벤트 및 일정 안내">
-            <p className="prereg-deadline" style={{ color: "#a8834a", fontWeight: 700, letterSpacing: "-0.01em" }}>상가·오피스텔 상시 접수</p>
+            <p className="prereg-deadline" style={{ color: "#a8834a", fontWeight: 700, letterSpacing: "-0.01em" }}>전 상품 <Fc /></p>
             <div className="register-layout__schedule">
-              <h2>지금 계약 가능</h2>
+              <h2><Fc /></h2>
               <p>입주자모집공고 게시 2026.10.22(목) · 견본주택 별도 공지 시까지 운영 · 세부 일정 문의 {PROJECT_PHONE_DISPLAY}</p>
-              <p>아파트 103㎡B · 오피스텔 987실 · 상업시설 96개 점포</p>
-              <p>계약 가능한 동 · 호 · 호실 · 점포는 모델하우스 방문 상담 때 안내합니다.</p>
+              <p>아파트 잔여 세대 전 타입 · 오피스텔 총 987실 · 상업시설 총 96개 점포</p>
+              <p>{GUIDE_LINE}</p>
+              <p><strong>{RESERVE}.</strong> <Link className="ak-link" to="/visit">방문예약</Link></p>
             </div>
           </aside>
 
@@ -126,26 +129,26 @@ function Page() {
             ) : done ? (
               <div className="reg reg__done" role="status">
                 <p>청라 아크원 푸르지오</p>
-                <h2 className="ak-h2">{done.duplicate ? "이미 등록된 번호" : done.product === "commercial" ? "상업시설 관심고객등록이 완료되었습니다." : "사전등록 완료되었습니다."}</h2>
+                <h2 className="ak-h2">{done.duplicate ? "이미 등록된 번호" : "관심고객등록이 완료되었습니다."}</h2>
                 <p>등록 상품 {PRODUCT_LABEL[done.product]}</p>
                 <p>접수번호 <strong>{done.receiptNo}</strong></p>
                 <p>{STATUS[done.notifyStatus] ?? STATUS.pending}</p>
-                <p>STEP 1 홈페이지 사전고객등록 완료</p>
+                <p>STEP 1 홈페이지 관심고객등록 완료</p>
                 {done.product === "apt" ? (
-                  <p>STEP 2 청약 진행 (입주자모집공고 기준)</p>
+                  <p>선택하신 아파트 상품으로 담당자가 안내드립니다.</p>
                 ) : done.product === "commercial" ? (
                   <p>선택하신 상업시설 상품으로 담당자가 안내드립니다.</p>
                 ) : (
                   <p>선택하신 오피스텔 상품으로 담당자가 안내드립니다.</p>
                 )}
                 <p><a className="ak-btn ak-btn--primary" href={PROJECT_PHONE_TEL}>등록 확인 전화하기 {PROJECT_PHONE_DISPLAY}</a></p>
-                <p><Link className="ak-link" to="/visit">모델하우스 방문예약 하기</Link></p>
+                <p><Link className="ak-link" to="/visit">방문예약</Link></p>
               </div>
             ) : (
               <div className="reg-gate">
                 <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="" />
-                <h2 className="reg-gate__title">청라 아크원 푸르지오 사전고객</h2>
-                <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>사전고객등록</button>
+                <h2 className="reg-gate__title">청라 아크원 푸르지오 관심고객</h2>
+                <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>관심고객등록</button>
                 <div className="reg-dialog" hidden={!dialog} onClick={(e) => { if (e.target === e.currentTarget) setDialog(false); }}>
                   <div className="reg-dialog__sheet">
                     <button type="button" className="reg-dialog__x" aria-label="닫기" onClick={() => setDialog(false)}>✕</button>
@@ -155,7 +158,7 @@ function Page() {
                         <h2 id="reg-dialog-title">참여하기</h2>
                       </div>
                       <form className="mt-4 space-y-5 px-4 pb-6" onSubmit={onSubmit} noValidate>
-                        <p className="reg-dialog__subject">청라 아크원 푸르지오 사전고객</p>
+                        <p className="reg-dialog__subject">청라 아크원 푸르지오 관심고객</p>
                         <fieldset className="block text-sm">
                           <legend className="font-medium">등록하실 상품</legend>
                           <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3">
@@ -207,7 +210,7 @@ function Page() {
                         <button type="submit" disabled={pending || !(product && age14 && consent)} className="ak-btn ak-btn--primary ak-btn--block disabled:opacity-60">
                           {pending ? "저장 중" : "등록"}
                         </button>
-                        <p className="prereg-confirm text-sm">사전고객등록 확인은 대표번호 <a href={PROJECT_PHONE_TEL}>{PROJECT_PHONE_DISPLAY}</a>로 문의해 주세요.</p>
+                        <p className="prereg-confirm text-sm">관심고객등록 확인은 대표번호 <a href={PROJECT_PHONE_TEL}>{PROJECT_PHONE_DISPLAY}</a>로 문의해 주세요.</p>
                       </form>
                     </div>
                   </div>
