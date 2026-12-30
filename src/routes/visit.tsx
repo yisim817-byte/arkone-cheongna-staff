@@ -1,8 +1,9 @@
+import { A2Shell } from "@/a2/shell";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Fc, ReserveNotice } from "@/ark1226/ui";
 import { PRODUCTS } from "@/ark1226/state";
-import { Shell, SubHero, pageHead } from "@/components/layout";
+import { SubHero, pageHead } from "@/components/layout";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { VISIT_ONLINE } from "@/data/prereg-mode";
 import { loadVisitConfig, VISIT_SLOT_LABEL, type VisitOption } from "@/lib/visit-config";
@@ -30,7 +31,7 @@ function Page() {
 
 function PhoneVisit() {
   return (
-    <Shell>
+    <A2Shell>
       <SubHero en="VISIT" title="방문예약" crumbs="방문예약" />
       <main className="ak-wrap ak-page">
         <p className="ak-lead">견본주택 방문예약은 전화로만 받습니다.</p>
@@ -40,7 +41,7 @@ function PhoneVisit() {
         <p>전화 예약 후 모델하우스 방문 시 스타벅스 커피 쿠폰 증정</p>
         <p>견본주택 위치는 오시는길 약도를 참고해 주세요</p>
       </main>
-    </Shell>
+    </A2Shell>
   );
 }
 
@@ -107,7 +108,7 @@ function VisitForm() {
   }
 
   return (
-    <Shell>
+    <A2Shell>
       <SubHero en="VISIT" title={TITLE} crumbs={TITLE} />
       <main className="ak-wrap ak-page">
         <ReserveNotice />
@@ -193,6 +194,6 @@ function VisitForm() {
           </div>
         </div>
       </main>
-    </Shell>
+    </A2Shell>
   );
 }

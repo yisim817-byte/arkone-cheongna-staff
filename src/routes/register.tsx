@@ -1,9 +1,10 @@
+import { A2Shell } from "@/a2/shell";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PROJECT_PHONE_DISPLAY, PROJECT_PHONE_TEL } from "@/data/content";
 import { Fc } from "@/ark1226/ui";
 import { GUIDE_LINE, RESERVE } from "@/ark1226/state";
-import { Shell, pageHead } from "@/components/layout";
+import { SubHero, pageHead } from "@/components/layout";
 import { REGISTER_LABEL } from "@/data/labels";
 import { submitLead } from "@/lib/leads.functions";
 import { PREREG_ONLINE } from "@/data/prereg-mode";
@@ -52,12 +53,10 @@ function Page() {
     if (window.location.hash === "#visit") navigate({ to: "/visit", replace: true });
   }, [navigate]);
   const [product, setProduct] = useState<Product | "">("");
-  const [dialog, setDialog] = useState(false);
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("product");
     if (isProduct(requested)) {
       setProduct(requested);
-      setDialog(true);
     }
   }, []);
   const [name, setName] = useState("");
@@ -99,7 +98,6 @@ function Page() {
         return;
       }
       setDone({ receiptNo: result.receiptNo, duplicate: result.duplicate, notifyStatus: result.notifyStatus, product });
-      setDialog(false);
     } catch {
       setError("저장하지 못했습니다. 입력값을 확인한 뒤 다시 시도해 주세요. 같은 번호로 다시 보내도 접수가 중복 생성되지는 않습니다.");
     } finally {
@@ -108,7 +106,8 @@ function Page() {
   }
 
   return (
-    <Shell>
+    <A2Shell>
+      <SubHero en="REGISTER" title={REGISTER_LABEL} crumbs={REGISTER_LABEL} />
       <main className="ak-wrap ak-page">
         <section className="register-layout">
           <aside className="register-layout__summary" aria-label="이벤트 및 일정 안내">
@@ -145,18 +144,7 @@ function Page() {
                 <p><Link className="ak-link" to="/visit">방문예약</Link></p>
               </div>
             ) : (
-              <div className="reg-gate">
-                <img className="reg-gate__poster" src="/official/register/register-poster.jpg" width={590} height={842} alt="" />
-                <h2 className="reg-gate__title">청라 아크원 푸르지오 관심고객</h2>
-                <button type="button" className="reg-gate__open" onClick={() => setDialog(true)}>관심고객등록</button>
-                <div className="reg-dialog" hidden={!dialog} onClick={(e) => { if (e.target === e.currentTarget) setDialog(false); }}>
-                  <div className="reg-dialog__sheet">
-                    <button type="button" className="reg-dialog__x" aria-label="닫기" onClick={() => setDialog(false)}>✕</button>
-                    <div className="reg-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="reg-dialog-title">
-                      <div className="reg-dialog__head">
-                        <button type="button" className="reg-dialog__back" aria-label="뒤로" onClick={() => setDialog(false)}>‹</button>
-                        <h2 id="reg-dialog-title">참여하기</h2>
-                      </div>
+              <div className="reg-open">
                       <form className="mt-4 space-y-5 px-4 pb-6" onSubmit={onSubmit} noValidate>
                         <p className="reg-dialog__subject">청라 아크원 푸르지오 관심고객</p>
                         <fieldset className="block text-sm">
@@ -212,15 +200,12 @@ function Page() {
                         </button>
                         <p className="prereg-confirm text-sm">관심고객등록 확인은 대표번호 <a href={PROJECT_PHONE_TEL}>{PROJECT_PHONE_DISPLAY}</a>로 문의해 주세요.</p>
                       </form>
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
           </div>
         </section>
       </main>
-    </Shell>
+    </A2Shell>
   );
 }
 
